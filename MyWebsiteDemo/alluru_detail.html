@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>అల్లూరు స్తూపం - గుంటూరు జిల్లా</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Common Fonts: GIDUGU */
+        @import url('https://fonts.googleapis.com/css2?family=Gidugu&family=Inter:wght@100..900&display=swap');
+        
+        /* Custom Colors based on the Amaravati Style (ORANGE/CYAN) */
+        :root {
+            --buddha-primary: #FF9800; /* Orange - Amaravati style Primary */
+            --buddha-secondary: #00BCD4; /* Cyan/Turquoise - Amaravati style Secondary */
+        }
+        .border-buddha-secondary { border-color: var(--buddha-secondary); }
+        .text-buddha-secondary { color: var(--buddha-secondary); }
+        .bg-buddha-secondary { background-color: var(--buddha-secondary); }
+        .hover\:bg-buddha-secondary\/90:hover { background-color: rgba(0, 188, 212, 0.9); }
+
+        .border-buddha-primary { border-color: var(--buddha-primary); }
+        .text-buddha-primary { color: var(--buddha-primary); }
+
+
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        body.lang-te * { font-family: 'Gidugu', 'Inter', sans-serif !important; }
+        
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+        
+        /* Orange header section matching the Amaravati detail style */
+        .header-section { background-color: #e05809; color: white; padding: 3rem 1rem; }
+        .detail-card { background-color: white; border-radius: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* Map and Slider styles (Kept minimal for template) */
+        .map-container { overflow: hidden; padding-bottom: 45%; position: relative; height: 0; }
+        .map-container iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+        .slider-container { max-width: 100%; height: 400px; /* Example height */ background-color: #ddd; }
+    </style>
+</head>
+<body class="lang-te">
+
+    <div class="header-section text-center">
+        <h1 class="text-4xl font-black mb-2">
+            <span class="content-te">అల్లూరు స్తూపం</span>
+            <span class="content-en">Alluru Stupa Site</span>
+        </h1>
+        <p class="text-lg font-medium">
+            <span class="content-te">గుంటూరు జిల్లా, ఆంధ్రప్రదేశ్ (మ్యాప్ సంఖ్య: 24)</span>
+            <span class="content-en">Guntur District, Andhra Pradesh (Map No: 24)</span>
+        </p>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <section class="detail-card p-6 mb-8 border-l-8 border-buddha-secondary">
+            <h2 class="text-2xl font-bold text-buddha-secondary mb-4 border-b pb-2">
+                <span class="content-te">చరిత్ర మరియు ప్రాముఖ్యత</span>
+                <span class="content-en">History and Significance</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 text-lg">
+                <p class="font-bold text-xl text-buddha-primary">
+                    <span class="content-te">స్థల చరిత్ర (Site History)</span>
+                    <span class="content-en">Site History</span>
+                </p>
+                <p>
+                    <span class="content-te">అల్లూరు గుంటూరు జిల్లాలో ఉన్న ఒక ముఖ్యమైన బౌద్ధ స్తూపం మరియు ఆరామం స్థలం. ఇది కృష్ణా నది తీరానికి దగ్గరగా, అమరావతికి దక్షిణంగా ఉంది. అల్లూరులో లభించిన శిథిలాలు ఇక్కడ **క్రీ.పూ. 2వ శతాబ్దం నుండి క్రీ.శ. 3వ శతాబ్దం** వరకు చురుకుగా ఉన్న ఒక పెద్ద బౌద్ధ కేంద్రాన్ని సూచిస్తున్నాయి.</span>
+                    <span class="content-en">Alluru is a significant Buddhist Stupa and monastery site located in Guntur district, close to the Krishna River bank and south of Amaravati. The remnants found at Alluru indicate the existence of a large Buddhist center active from the **2nd century BCE to the 3rd century CE**.</span>
+                </p>
+
+                <p>
+                    <span class="content-te"><strong>ప్రాముఖ్యత:</strong> ఈ స్తూపం మహాయాన బౌద్ధానికి ముఖ్య కేంద్రంగా ఉన్న అమరావతికి అనుబంధంగా ఉండి, దాని సాంస్కృతిక మరియు మతపరమైన ప్రభావాన్ని పంచుకుంది. ఇక్కడి నిర్మాణ శైలి **అమరావతి శిల్పకళా రీతికి** చెందిన లక్షణాలను ప్రదర్శిస్తుంది.</span>
+                    <span class="content-en"><strong>Significance:</strong> This stupa functioned as an ancillary site to Amaravati, the major center for Mahayana Buddhism, sharing its cultural and religious influence. The architectural style here exhibits characteristics of the **Amaravati School of Art**.</span>
+                </p>
+
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">ముఖ్య ఆవిష్కరణలు</span>
+                    <span class="content-en">Key Discoveries</span>
+                </p>
+                <ul class="list-disc list-inside ml-4">
+                    <li><span class="content-te">త్రవ్వకాలలో ఇక్కడ ప్రధాన స్తూపం యొక్క పునాది, మొక్కుబడి స్తూపాలు (votive stupas) మరియు భిక్షువులు నివసించే విహారాల అవశేషాలు లభించాయి.</span><span class="content-en">Excavations revealed the foundation of the main stupa, votive stupas, and remnants of Viharas (monastic residential cells).</span></li>
+                    <li><span class="content-te">స్థలంలో లభించిన శాసనాలు ఈ ప్రాంతంలోని బౌద్ధ సంఘానికి వర్తక సంఘాల నుండి పోషణ ఉండేదని సూచిస్తున్నాయి.</span><span class="content-en">Inscriptions found at the site suggest the Buddhist Sangha here received patronage from merchant guilds.</span></li>
+                </ul>
+
+            </div>
+        </section>
+
+        <section class="detail-card p-6 border-l-8 border-buddha-primary">
+            <h2 class="text-2xl font-bold text-buddha-primary mb-4 border-b pb-2">
+                <span class="content-te">స్థలం చిత్రాలు & మ్యాప్</span>
+                <span class="content-en">Images & Location Map</span>
+            </h2>
+
+            <div class="slider-container rounded-lg shadow-xl mb-6">
+                <div class="slider-wrapper" id="image-slider">
+                    <img src="placeholder_alluru_1.jpg" alt="Alluru Stupa View 1" class="w-full">
+                    <img src="placeholder_alluru_2.jpg" alt="Alluru Stupa View 2" class="w-full">
+                </div>
+
+                <button class="slider-button prev-button" onclick="changeSlide(-1)">❮</button>
+                <button class="slider-button next-button" onclick="changeSlide(1)">❯</button>
+
+                <div class="dot-container" id="dot-container">
+                    </div>
+            </div>
+            
+            <p class="text-sm text-center text-gray-600 mt-2">
+                <span class="content-te">అల్లూరు స్తూపం యొక్క అవశేషాల చిత్రం.</span>
+                <span class="content-en">Image showing the current remnants of Alluru Stupa.</span>
+            </p>
+            
+            <div class="map-container mt-6">
+                 <iframe src="https://maps.google.com/?cid=16642026922232148710&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <a href="places.html" class="inline-block bg-buddha-secondary text-white px-6 py-3 rounded-lg hover:bg-buddha-secondary/90">
+                <span class="content-te">వెనక్కి (బౌద్ధ స్థలాలు)</span>
+                <span class="content-en">Back to Buddhist Places</span>
+            </a>
+        </div>
+        
+    </main>
+    
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500">
+        © 2025 Andhra Pradesh Buddhist Association.
+    </footer>
+
+    <script>
+        // --- Language Script ---
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-te', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedLang = localStorage.getItem('apba_lang') || 'te';
+            setLanguage(storedLang);
+            if (typeof initSlider === 'function') initSlider(); 
+        });
+        
+        // --- SLIDER PLACEHOLDER FUNCTIONS (If you use the image slider HTML) ---
+        let slideIndex = 0;
+        let totalSlides = 0;
+        let sliderWrapper = null;
+        let dotsContainer = null;
+        
+        function initSlider() { /* Full logic needed here */ }
+        function showSlide(n) { /* Full logic needed here */ }
+        function changeSlide(n) { /* Full logic needed here */ showSlide(slideIndex + n); }
+    </script>
+</body>
+</html>

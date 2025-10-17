@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register / Booking - Andhra Pradesh Buddhist Association</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043', 
+                        'buddha-secondary': '#4CAF50', 
+                        'buddha-dark': '#38251E', 
+                        'buddha-light': '#FFC300',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Potti+Sreeramulu&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f7fafc; min-height: 100vh; color: #38251E; }
+        .top-bar { background-color: #FF7043; color: white; }
+        .main-nav { background-color: white; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .menu-bar { 
+            background-color: #38251E;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .menu-item {
+            padding: 0.75rem 1.25rem;
+            color: white;
+            transition: background-color 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        .menu-item:hover { background-color: #5a3b2b; border-bottom-color: #FF7043; }
+        .menu-item.active { background-color: #FF7043; font-weight: 600; border-bottom-color: #FFC300; }
+
+        /* --- MODERN CAROUSEL STYLES --- */
+        .slide-track {
+            transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .slide {
+            flex-shrink: 0;
+            width: 100%;
+            height: 85vh;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            color: #333;
+        }
+        .slide-content-card {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+            max-width: 500px;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+            text-align: left;
+        }
+        .slide-content-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+        .slide-content-card p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        .slide-content-card a {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .slide-content-card a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide { height: 75vh; }
+            .slide-content-card {
+                width: auto;
+                left: 1.5rem;
+                right: 1.5rem;
+                bottom: 1.5rem;
+                top: auto;
+                transform: none;
+                text-align: center;
+            }
+            .slide-content-card h3 { font-size: 1.75rem; }
+        }
+
+        .dots-container {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .dot-line {
+            width: 2rem;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 2px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+        .dot-line.active {
+            background-color: #FF7043;
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <div class="top-bar flex justify-end items-center px-4 md:px-8"><span class="text-sm">apbuddhistassociation@gmail.com</span></div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8">
+        <div class="flex items-center space-x-3">
+            <img src="APBALOGO.png" alt="APBA Logo" class="w-12 h-12 rounded-full object-cover">
+            <div class="flex flex-col">
+                <span style="font-family: 'Potti Sreeramulu', sans-serif; font-size: 1.6rem; line-height: 1.6rem;" class="font-bold text-buddha-dark">
+                    ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్
+                </span>
+                <span class="text-base font-bold text-gray-700 uppercase tracking-wider">
+                    Andhra Pradesh Buddhist Association
+                </span>
+            </div>
+        </div>
+        <div class="flex h-10 overflow-hidden rounded-md">
+            <div class="w-2 bg-blue-600"></div><div class="w-2 bg-yellow-400"></div><div class="w-2 bg-red-600"></div><div class="w-2 bg-white"></div><div class="w-2 bg-buddha-primary"></div>
+        </div>
+    </header>
+    <nav class="menu-bar">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-start">
+            <a href="index.html" class="menu-item">Home</a><a href="about.html" class="menu-item">About Us</a><a href="programs.html" class="menu-item">Programs</a><a href="places.html" class="menu-item">Buddhist Places</a><a href="register.html" class="menu-item active">Register</a>
+        </div>
+    </nav>
+    
+    <main class="flex-grow">
+        <section class="w-full">
+            <div id="registration-carousel" class="relative">
+                <div class="overflow-hidden shadow-2xl">
+                    <div id="slide-track" class="flex">
+                        
+                        <div class="slide" style="background-image: url('5.png');">
+                            <div class="slide-content-card">
+                                <h3 class="text-buddha-primary">Upasaka Membership</h3>
+                                <p>For individual lay devotees to join and support the association.</p>
+                                <a href="upasaka_registration.html" class="inline-block bg-buddha-primary text-white font-bold py-3 px-6 rounded-lg">Register Now</a>
+                            </div>
+                        </div>
+                        
+                        <div class="slide" style="background-image: url('6.png');">
+                            <div class="slide-content-card">
+                                <h3 class="text-buddha-primary">Venerable Buddhist Monks Booking</h3>
+                                <p>Request a monk for Dhamma talks, ceremonies, or blessings.</p>
+                                <a href="monks_booking_form.html" class="inline-block bg-buddha-primary text-white font-bold py-3 px-6 rounded-lg">Book Now</a>
+                            </div>
+                        </div>
+                        
+                        <div class="slide" style="background-image: url('7.png');">
+                            <div class="slide-content-card">
+                                <h3 class="text-buddha-primary">Association Registration</h3>
+                                <p>Register your local Buddhist sangha or organization with us.</p>
+                                <a href="sangha_registration.html" class="inline-block bg-buddha-primary text-white font-bold py-3 px-6 rounded-lg">Register Now</a>
+                            </div>
+                        </div>
+                        
+                        <div class="slide" style="background-image: url('8.png');">
+                             <div class="slide-content-card">
+                                <h3 class="text-buddha-primary">Buddhist Wedding Booking</h3>
+                                <p>Book a traditional and serene Buddhist wedding ceremony.</p>
+                                <a href="wedding_booking_form.html" class="inline-block bg-buddha-primary text-white font-bold py-3 px-6 rounded-lg">Book Now</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <button id="prev-slide" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white/50 p-2 rounded-full hover:bg-white transition shadow-lg z-10">
+                    <svg class="w-6 h-6 text-buddha-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button id="next-slide" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white/50 p-2 rounded-full hover:bg-white transition shadow-lg z-10">
+                    <svg class="w-6 h-6 text-buddha-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+                <div id="pagination-dots" class="dots-container"></div>
+            </div>
+        </section>
+    </main>
+    <footer class="mt-auto py-6 text-center text-sm text-gray-500 bg-white border-t">
+        &copy; 2025 Andhra Pradesh Buddhist Association
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('slide-track');
+            const slides = Array.from(track.children);
+            const dotsNav = document.getElementById('pagination-dots');
+            const nextButton = document.getElementById('next-slide');
+            const prevButton = document.getElementById('prev-slide');
+            if (!slides.length) return;
+
+            let slideWidth = slides[0].getBoundingClientRect().width;
+            let currentIndex = 0;
+            let autoSlideInterval;
+
+            window.addEventListener('resize', () => {
+                slideWidth = slides[0].getBoundingClientRect().width;
+                goToSlide(currentIndex, false);
+            });
+
+            slides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.classList.add('dot-line');
+                dotsNav.appendChild(dot);
+                dot.addEventListener('click', () => {
+                    goToSlide(index);
+                    resetAutoSlide();
+                });
+            });
+            const dots = Array.from(dotsNav.children);
+
+            const updateDots = (targetIndex) => {
+                dots.forEach((dot, index) => dot.classList.toggle('active', index === targetIndex));
+            };
+
+            const goToSlide = (index, smooth = true) => {
+                if (index < 0) index = slides.length - 1;
+                if (index >= slides.length) index = 0;
+                
+                track.style.transition = smooth ? 'transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1)' : 'none';
+                track.style.transform = `translateX(-${slideWidth * index}px)`;
+                currentIndex = index;
+                updateDots(currentIndex);
+            };
+
+            nextButton.addEventListener('click', () => {
+                goToSlide(currentIndex + 1);
+                resetAutoSlide();
+            });
+            prevButton.addEventListener('click', () => {
+                goToSlide(currentIndex - 1);
+                resetAutoSlide();
+            });
+
+            const startAutoSlide = () => {
+                autoSlideInterval = setInterval(() => goToSlide(currentIndex + 1), 5000);
+            };
+
+            const resetAutoSlide = () => {
+                clearInterval(autoSlideInterval);
+                startAutoSlide();
+            };
+
+            goToSlide(0, false);
+            startAutoSlide();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Andhra Pradesh Buddhist Association</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043', 
+                        'buddha-secondary': '#4CAF50', 
+                        'buddha-dark': '#38251E', 
+                        'buddha-light': '#FFC300',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Potti+Sreeramulu&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f7fafc; color: #38251E; }
+        .menu-bar { background-color: #38251E; position: sticky; top: 0; z-index: 50; }
+        .menu-item {
+            padding: 0.75rem 1.25rem;
+            color: white;
+            transition: background-color 0.2s, color 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        .menu-item:hover {
+            background-color: #5a3b2b;
+            border-bottom-color: #FF7043;
+        }
+        .menu-item.active {
+            background-color: #FF7043;
+            font-weight: 600;
+            border-bottom-color: #FFC300;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        /* === BUDDHIST FLAG BORDER STYLE === */
+        .buddhist-flag-border {
+            box-shadow: 0 0 0 2px #0051A6,  /* Blue */
+                        0 0 0 4px #FFC300,  /* Yellow */
+                        0 0 0 6px #D52B1E,  /* Red */
+                        0 0 0 8px #FFFFFF,  /* White */
+                        0 0 0 10px #FF7043; /* Orange */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    
+    <div class="top-bar flex justify-end items-center px-4 md:px-8 text-white" style="background-color: #FF7043;">
+        <span class="text-sm">apbuddhistassociation@gmail.com</span>
+    </div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8 bg-white shadow-md">
+        <div class="flex items-center space-x-3">
+            <a href="index.html"><img src="APBALOGO.png" alt="APBA Logo" class="w-12 h-12 rounded-full object-cover"></a>
+            <div class="flex flex-col -space-y-1">
+                <span style="font-family: 'Potti Sreeramulu', sans-serif; font-size: 1.8rem; line-height: 1.8rem;" class="font-bold text-buddha-dark">ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్</span>
+                <span class="text-base font-bold text-gray-700 uppercase tracking-wider">Andhra Pradesh Buddhist Association</span>
+            </div>
+        </div>
+        <div class="flex h-10 overflow-hidden rounded-md"><div class="w-2 bg-blue-600"></div><div class="w-2 bg-yellow-400"></div><div class="w-2 bg-red-600"></div><div class="w-2 bg-white"></div><div class="w-2 bg-buddha-primary"></div></div>
+    </header>
+
+    <nav class="menu-bar">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-start">
+            <a href="index.html" class="menu-item">Home</a>
+            <a href="about.html" class="menu-item active">About Us</a>
+            <a href="programs.html" class="menu-item">Programs</a> 
+            <a href="places.html" class="menu-item">Buddhist Places</a>
+            <a href="gallery.html" class="menu-item">Gallery</a>
+            <a href="register.html" class="menu-item">Register</a>
+        </div>
+    </nav>
+    
+    <main class="flex-grow">
+        <section class="py-24 bg-cover bg-center text-white" style="background-image: linear-gradient(rgba(56, 37, 30, 0.7), rgba(56, 37, 30, 0.7)), url('photosbuddha_temple_view\ \(1\).jpg');">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-extrabold">About Our Association</h1>
+                <p class="mt-4 text-xl text-gray-200">Carrying forward the legacy of peace and compassion.</p>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 bg-white">
+            <div class="max-w-5xl mx-auto px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="Title.png" alt="Historical Buddhist site in Andhra Pradesh" class="rounded-lg shadow-2xl w-full">
+                </div>
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl font-extrabold text-buddha-dark mb-4">Our Story</h2>
+                    <p class="text-lg text-gray-600 mb-4">The Andhra Pradesh Buddhist Association was founded with the vision of reviving the profound Buddhist heritage of our land. For centuries, this region was a thriving center of Buddhist learning and culture.</p>
+                    <p class="text-lg text-gray-600">Our journey began with a small group of dedicated individuals committed to preserving ancient sites and spreading the timeless teachings of the Buddha for the well-being of all.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-buddha-primary mb-3">Our Mission</h3>
+                        <p class="text-gray-600">To unite Buddhist communities across Andhra Pradesh, preserve our rich heritage, and propagate the Dhamma to foster a society built on peace, compassion, and wisdom.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-buddha-secondary mb-3">Our Vision</h3>
+                        <p class="text-gray-600">We envision a future where the Buddhist heritage of Andhra Pradesh is revitalized, serving as a beacon of spiritual guidance and contributing to a peaceful and righteous society for generations to come.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-buddha-dark">Meet Our Core Team</h2>
+                    <p class="mt-4 text-xl text-gray-600">The guiding force behind our association's initiatives.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16 text-center">
+                    <div class="feature-card bg-gray-50 p-8 rounded-2xl">
+                        <img src="venu.jpeg" alt="President" class="w-36 h-36 rounded-full mx-auto mb-6 object-cover buddhist-flag-border">
+                        <h3 class="text-2xl font-bold text-gray-800">B.VENUGOPAL GAUTAM</h3>
+                        <p class="text-buddha-primary font-semibold">President</p>
+                    </div>
+                    <div class="feature-card bg-gray-50 p-8 rounded-2xl">
+                        <img src="babulu.jpeg" alt="Secretary" class="w-36 h-36 rounded-full mx-auto mb-6 object-cover buddhist-flag-border">
+                        <h3 class="text-2xl font-bold text-gray-800">GUNAPUADI BABULU </h3>
+                        <p class="text-buddha-primary font-semibold">Secretary</p>
+                    </div>
+                    <div class="feature-card bg-gray-50 p-8 rounded-2xl">
+                        <img src="venkataro.jpeg" alt="Treasurer" class="w-36 h-36 rounded-full mx-auto mb-6 object-cover buddhist-flag-border">
+                        <h3 class="text-2xl font-bold text-gray-800">YEERLA VENKATA RAO</h3>
+                        <p class="text-buddha-primary font-semibold">Treasurer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-buddha-dark text-gray-300">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-3 mb-4">
+                         <img src="APBALOGO.png" alt="APBA Logo" class="w-10 h-10 rounded-full bg-white p-1">
+                         <span class="text-xl font-bold text-white">AP Buddhist Association</span>
+                    </div>
+                    <p class="text-sm">Dedicated to preserving and propagating the noble teachings of the Buddha across Andhra Pradesh.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white uppercase tracking-wider">Quick Links</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-buddha-primary transition-colors">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-buddha-primary transition-colors">Programs</a></li>
+                        <li><a href="gallery.html" class="hover:text-buddha-primary transition-colors">Gallery</a></li>
+                        <li><a href="register.html" class="hover:text-buddha-primary transition-colors">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white uppercase tracking-wider">Contact Us</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li class="flex items-start"><span class="mr-2 mt-1">📍</span><span>Visakhapatnam,<br>Andhra Pradesh, India</span></li>
+                        <li class="flex items-start"><span class="mr-2 mt-1">✉️</span><a href="mailto:apbuddhistassociation@gmail.com" class="hover:text-buddha-primary">apbuddhistassociation@gmail.com</a></li>
+                        <li class="flex items-start"><span class="mr-2 mt-1">📞</span><span>+91 9885302547</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white uppercase tracking-wider">Follow Us</h3>
+                    <div class="flex mt-4 space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-buddha-primary"><span class="sr-only">Facebook</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                        <a href="#" class="text-gray-400 hover:text-buddha-primary"><span class="sr-only">YouTube</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.78 22 12 22 12s0 3.22-.42 4.814a2.506 2.506 0 0 1-1.768 1.768c-1.594.42-7.812.42-7.812.42s-6.218 0-7.812-.42a2.506 2.506 0 0 1-1.768-1.768C2 15.22 2 12 2 12s0-3.22.42-4.814a2.506 2.506 0 0 1 1.768-1.768C5.782 5 12 5 12 5s6.218 0 7.812.418ZM15.194 12 10 15.194V8.806L15.194 12Z" clip-rule="evenodd" /></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center">
+                <p class="text-sm text-gray-400">&copy; 2025 Andhra Pradesh Buddhist Association. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Andhra Pradesh Buddhist Association</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043', 
+                        'buddha-secondary': '#4CAF50', 
+                        'buddha-dark': '#38251E', 
+                        'buddha-light': '#FFC300',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Potti+Sreeramulu&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f7fafc; color: #38251E; }
+        .menu-bar { background-color: #38251E; position: sticky; top: 0; z-index: 50; }
+        .menu-item { padding: 0.75rem 1.25rem; color: white; transition: background-color 0.2s, color 0.2s; border-bottom: 3px solid transparent; }
+        .menu-item:hover { background-color: #5a3b2b; border-bottom-color: #FF7043; }
+        .menu-item.active { background-color: #FF7043; font-weight: 600; border-bottom-color: #FFC300; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    
+    <div class="top-bar flex justify-end items-center px-4 md:px-8 text-white" style="background-color: #FF7043;">
+        <span class="text-sm">apbuddhistassociation@gmail.com</span>
+    </div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8 bg-white shadow-md">
+        <div class="flex items-center space-x-3">
+            <img src="APBALOGO.png" alt="APBA Logo" class="w-12 h-12 rounded-full object-cover">
+            <div class="flex flex-col -space-y-1">
+                <span style="font-family: 'Potti Sreeramulu', sans-serif; font-size: 1.8rem; line-height: 1.8rem;" class="font-bold text-buddha-dark">ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్</span>
+                <span class="text-base font-bold text-gray-700 uppercase tracking-wider">Andhra Pradesh Buddhist Association</span>
+            </div>
+        </div>
+        <div class="flex h-10 overflow-hidden rounded-md"><div class="w-2 bg-blue-600"></div><div class="w-2 bg-yellow-400"></div><div class="w-2 bg-red-600"></div><div class="w-2 bg-white"></div><div class="w-2 bg-buddha-primary"></div></div>
+    </header>
+
+    <nav class="menu-bar">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-start">
+            <a href="index.html" class="menu-item">Home</a>
+            <a href="about.html" class="menu-item">About Us</a>
+            <a href="programs.html" class="menu-item">Programs</a> 
+            <a href="places.html" class="menu-item">Buddhist Places</a>
+            <a href="gallery.html" class="menu-item active">Gallery</a>
+            <a href="register.html" class="menu-item">Register</a>
+        </div>
+    </nav>
+    
+    <main class="flex-grow">
+        <div class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl font-extrabold text-buddha-dark">Photo Gallery</h1>
+                    <p class="mt-4 text-xl text-gray-600">Moments from our events and community gatherings.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="group relative overflow-hidden rounded-lg shadow-lg"><img src="https://placehold.co/600x400/FF7043/white?text=Event+1" alt="Dhamma Talk Event" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><h3 class="text-white text-xl font-bold p-4 text-center">Dhamma Talk at Vijayawada</h3></div></div>
+                    <div class="group relative overflow-hidden rounded-lg shadow-lg"><img src="https://placehold.co/600x400/4CAF50/white?text=Event+2" alt="Meditation Camp" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><h3 class="text-white text-xl font-bold p-4 text-center">Meditation Camp, Amaravati</h3></div></div>
+                    <div class="group relative overflow-hidden rounded-lg shadow-lg"><img src="https://placehold.co/600x400/FFC300/38251E?text=Event+3" alt="Heritage Walk" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><h3 class="text-white text-xl font-bold p-4 text-center">Heritage Walk, Nagarjunakonda</h3></div></div>
+                    <div class="group relative overflow-hidden rounded-lg shadow-lg"><img src="https://placehold.co/600x400/38251E/white?text=Event+4" alt="Community Service" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><h3 class="text-white text-xl font-bold p-4 text-center">Community Service Drive</h3></div></div>
+                    <div class="group relative overflow-hidden rounded-lg shadow-lg"><img src="https://placehold.co/600x400/FF7043/white?text=Event+5" alt="Youth Camp" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><h3 class="text-white text-xl font-bold p-4 text-center">Youth Wing Inauguration</h3></div></div>
+                    <div class="group relative overflow-hidden rounded-lg shadow-lg"><img src="https://placehold.co/600x400/4CAF50/white?text=Event+6" alt="Conference" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"><h3 class="text-white text-xl font-bold p-4 text-center">State Level Conference</h3></div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-6 text-center text-sm text-gray-500 bg-white border-t mt-auto">&copy; 2025 Andhra Pradesh Buddhist Association</footer>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buddhist Places - Andhra Pradesh Buddhist Association</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043', 
+                        'buddha-secondary': '#4CAF50', 
+                        'buddha-dark': '#38251E', 
+                        'buddha-light': '#FFC300',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Potti+Sreeramulu&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f7fafc; color: #38251E; }
+        .menu-bar { background-color: #38251E; position: sticky; top: 0; z-index: 50; }
+        .menu-item {
+            padding: 0.75rem 1.25rem;
+            color: white;
+            transition: background-color 0.2s, color 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        .menu-item:hover {
+            background-color: #5a3b2b;
+            border-bottom-color: #FF7043;
+        }
+        .menu-item.active {
+            background-color: #FF7043;
+            font-weight: 600;
+            border-bottom-color: #FFC300;
+        }
+        .place-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .place-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .legend-item { display: flex; align-items: center; }
+        .legend-color { width: 1rem; height: 1rem; margin-right: 0.5rem; border: 1px solid rgba(0,0,0,0.2); }
+    </style>
+    <script>
+        // Your list mapping site names to their detail pages
+        const siteFiles = { "Kalingapatnam": "kalingapatnam_detail.html", "Salihundam": "salihundam_detail.html", "Dhantapuri": "dhantapuri_detail.html", "Gurubhaktulakonda": "gurubhaktulakonda_detail.html", "Saripalli": "saripalli_detail.html", "Pavurallakonda": "pavurallakonda_detail.html", "Thotlakonda": "thotlakonda_detail.html", "Bavikonda": "bavikonda_detail.html", "Dhana Dibbalu (Kotturu)": "dhana_dibbalu_detail.html", "Bojjannakonda": "bojjannakonda_detail.html", "Pellikonda": "pellikonda_detail.html", "Gopalapatnam": "gopalapatnam_detail.html", "Kummarilova": "kummarilova_detail.html", "Kodavali": "kodavali_detail.html", "Pithapuram": "pithapuram_detail.html", "Adurru (Razole)": "adurru_detail.html", "Kaavaparam": "kaavaparam_detail.html", "Abigolanu": "abigolanu_detail.html", "Guntupalle": "guntupalle_detail.html", "Pedavegi": "pedavegi_detail.html", "Gudivada": "gudivada_detail.html", "Ghantasala": "ghantasala_detail.html", "Bhattiprolu": "bhattiprolu_detail.html", "Alluru": "alluru_detail.html", "Gummadidurrru": "gummadidurrru_detail.html", "Mallepadu": "mallepadu_detail.html", "Jaggayyapeta": "jaggayyapeta_detail.html", "Amaravathi": "amaravati_detail.html", "Grandhasiri": "grandhasiri_detail.html", "Goli": "goli_detail.html", "Nagarjunakonda": "nagarjunakonda_detail.html", "Anupu": "anupu_detail.html", "Chandavaram": "chandavaram_detail.html", "Jonnagiri": "jonnagiri_detail.html", "Rajulamandagiri": "rajulamandagiri_detail.html", "Erragudi": "erragudi_detail.html", "Nandalur": "nandalur_detail.html", "Ramatirtham": "ramatirtham_detail.html", "Uppugundur": "uppugundur_detail.html", "Kanuparti": "kanuparti_detail.html", };
+        
+        function populateHistorySearch() {
+            const select = document.getElementById('history-search-select');
+            select.innerHTML = '<option value="">-- Select a Site for Details --</option>'; 
+            Object.keys(siteFiles).forEach(siteName => { const option = document.createElement('option'); option.value = siteName; option.textContent = siteName; select.appendChild(option); });
+        }
+
+        function goToHistory() {
+            const selectedSite = document.getElementById('history-search-select').value;
+            if (selectedSite && siteFiles[selectedSite]) { window.location.href = siteFiles[selectedSite]; } else { alert('Please select a valid Buddhist site.'); }
+        }
+
+        function filterSites() {
+            const selectedDistrict = document.getElementById('district-select').value;
+            const selectedType = document.getElementById('type-select').value;
+            const sites = document.querySelectorAll('.place-card-wrapper'); 
+            sites.forEach(site => {
+                const siteDistrict = site.getAttribute('data-district');
+                const siteType = site.getAttribute('data-type');
+                let matchesDistrict = (selectedDistrict === 'All' || siteDistrict === selectedDistrict);
+                let matchesType = (selectedType === 'All' || siteType === selectedType);
+                if (matchesDistrict && matchesType) { site.style.display = 'block'; } else { site.style.display = 'none'; }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateHistorySearch();
+            filterSites();
+            document.getElementById('district-select').addEventListener('change', filterSites);
+            document.getElementById('type-select').addEventListener('change', filterSites);
+        });
+    </script>
+</head>
+<body class="flex flex-col min-h-screen">
+    
+    <div class="top-bar flex justify-end items-center px-4 md:px-8 text-white" style="background-color: #FF7043;">
+        <span class="text-sm">apbuddhistassociation@gmail.com</span>
+    </div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8 bg-white shadow-md">
+        <div class="flex items-center space-x-3">
+            <a href="index.html"><img src="APBALOGO.png" alt="APBA Logo" class="w-12 h-12 rounded-full object-cover"></a>
+            <div class="flex flex-col -space-y-1">
+                <span style="font-family: 'Potti Sreeramulu', sans-serif; font-size: 1.8rem; line-height: 1.8rem;" class="font-bold text-buddha-dark">ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్</span>
+                <span class="text-base font-bold text-gray-700 uppercase tracking-wider">Andhra Pradesh Buddhist Association</span>
+            </div>
+        </div>
+        <div class="flex h-10 overflow-hidden rounded-md"><div class="w-2 bg-blue-600"></div><div class="w-2 bg-yellow-400"></div><div class="w-2 bg-red-600"></div><div class="w-2 bg-white"></div><div class="w-2 bg-buddha-primary"></div></div>
+    </header>
+
+    <nav class="menu-bar">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-start">
+            <a href="index.html" class="menu-item">Home</a>
+            <a href="about.html" class="menu-item">About Us</a>
+            <a href="programs.html" class="menu-item">Programs</a> 
+            <a href="places.html" class="menu-item active">Buddhist Places</a>
+            <a href="gallery.html" class="menu-item">Gallery</a>
+            <a href="register.html" class="menu-item">Register</a>
+        </div>
+    </nav>
+    
+    <main class="flex-grow">
+        <section class="bg-buddha-dark text-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl font-extrabold">Buddhist Heritage in Andhra Pradesh</h1>
+                <p class="mt-4 text-xl text-gray-300">Explore 40 key sites discovered across river valleys and coastal regions.</p>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+             <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h2 class="text-2xl font-bold text-buddha-primary mb-4">Significance of Buddhism in Andhra</h2>
+                <p class="text-gray-700 leading-relaxed">The Andhra region flourished as a major center for Buddhism from the 3rd century BCE. Sites like Dhanyakatakam (Amaravati) and Nagarjunakonda attracted scholars worldwide, with the Mahavihara at Dhanyakatakam being a renowned educational center second only to Nalanda.</p>
+                <div class="flex justify-center flex-wrap gap-x-6 gap-y-2 mt-6 p-4 bg-gray-50 rounded-lg">
+                    <div class="legend-item text-green-700 font-semibold"><span class="legend-color bg-green-700"></span>Rock Cut Monasteries</div>
+                    <div class="legend-item text-red-700 font-semibold"><span class="legend-color bg-red-700"></span>Large Monasteries</div>
+                    <div class="legend-item text-black font-semibold"><span class="legend-color bg-black"></span>Stupas</div>
+                    <div class="legend-item text-blue-700 font-semibold"><span class="legend-color bg-blue-700"></span>Rock Edicts</div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+                    <div>
+                        <label for="district-select" class="block text-sm font-semibold text-buddha-dark mb-1">Filter by District:</label>
+                        <select id="district-select" class="w-full p-2 border border-gray-300 rounded-md">
+                             <option value="All">All Districts</option><option value="ALLURI_SITHARAMA_RAJU">Alluri Sitharama Raju</option><option value="ANAKAPALLI">Anakapalli</option><option value="ANANTAPUR">Anantapur</option><option value="ANNAMAYYA">Annamayya</option><option value="BAPATLA">Bapatla</option><option value="CHITTOOR">Chittoor</option><option value="EAST_GODAVARI">East Godavari</option><option value="ELURU">Eluru</option><option value="GUNTUR">Guntur</option><option value="KAKINADA">Kakinada</option><option value="KONASEEMA">Konaseema</option><option value="KRISHNA">Krishna</option><option value="KURNOOL">Kurnool</option><option value="NANDYAL">Nandyal</option><option value="NTR">NTR</option><option value="PALNADU">Palnadu</option><option value="PARVATHIPURAM_MANYAM">Parvathipuram Manyam</option><option value="PRAKASAM">Prakasam</option><option value="SRIKAKULAM">Srikakulam</option><option value="SPSR_NELLORE">SPSR Nellore</option><option value="SRI_SATHYA_SAI">Sri Sathya Sai</option><option value="TIRUPATI">Tirupati</option><option value="VISAKHAPATNAM">Visakhapatnam</option><option value="VIZIANAGARAM">Vizianagaram</option><option value="WEST_GODAVARI">West Godavari</option><option value="YSR_KADAPA">YSR Kadapa</option>
+                        </select>
+                    </div>
+                     <div>
+                        <label for="type-select" class="block text-sm font-semibold text-buddha-dark mb-1">Filter by Site Type:</label>
+                        <select id="type-select" class="w-full p-2 border border-gray-300 rounded-md">
+                            <option value="All">All Types</option><option value="STUPA">Stupas</option><option value="LARGE_MONASTERY">Large Monasteries</option><option value="ROCK_CUT_MONASTERY">Rock Cut Monasteries</option><option value="ROCK_EDICT">Rock Edicts</option>
+                        </select>
+                    </div>
+                     <div class="lg:col-span-1">
+                        <label for="history-search-select" class="block text-sm font-semibold text-buddha-dark mb-1">Quick Search for Details:</label>
+                        <div class="flex gap-2">
+                            <select id="history-search-select" class="w-full p-2 border border-gray-300 rounded-md"></select>
+                            <button onclick="goToHistory()" class="bg-buddha-primary text-white font-bold py-2 px-4 rounded-md hover:bg-orange-600 transition">Go</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sites-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="place-card-wrapper" data-district="SRIKAKULAM" data-type="STUPA"><a href="kalingapatnam_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="kalinga.jpg" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">1. Kalingapatnam</h3><p class="text-gray-600">Srikakulam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="SRIKAKULAM" data-type="STUPA"><a href="salihundam_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="sali.jpg" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">2. Salihundam</h3><p class="text-gray-600">Srikakulam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VIZIANAGARAM" data-type="LARGE_MONASTERY"><a href="dhantapuri_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="dana.jpg" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">3. Dhantapuri</h3><p class="text-gray-600">Vizianagaram District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VIZIANAGARAM" data-type="LARGE_MONASTERY"><a href="gurubhaktulakonda_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="guru.jpg" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">4. Gurubhaktulakonda</h3><p class="text-gray-600">Vizianagaram District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VISAKHAPATNAM" data-type="LARGE_MONASTERY"><a href="saripalli_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="sari.jfif" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">5. Saripalli</h3><p class="text-gray-600">Visakhapatnam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VISAKHAPATNAM" data-type="LARGE_MONASTERY"><a href="pavurallakonda_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="Pavurallakonda.jpg" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">6. Pavurallakonda</h3><p class="text-gray-600">Visakhapatnam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VISAKHAPATNAM" data-type="LARGE_MONASTERY"><a href="thotlakonda_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">7. Thotlakonda</h3><p class="text-gray-600">Visakhapatnam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VISAKHAPATNAM" data-type="LARGE_MONASTERY"><a href="bavikonda_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">8. Bavikonda</h3><p class="text-gray-600">Visakhapatnam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VISAKHAPATNAM" data-type="LARGE_MONASTERY"><a href="dhana_dibbalu_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">9. Dhana Dibbalu (Kotturu)</h3><p class="text-gray-600">Visakhapatnam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="VISAKHAPATNAM" data-type="ROCK_CUT_MONASTERY"><a href="bojjannakonda_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/16A34A/FFFFFF?text=Rock-Cut" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-green-700"><h3 class="text-xl font-bold">10. Bojjannakonda</h3><p class="text-gray-600">Visakhapatnam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="WEST_GODAVARI" data-type="ROCK_CUT_MONASTERY"><a href="pellikonda_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/16A34A/FFFFFF?text=Rock-Cut" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-green-700"><h3 class="text-xl font-bold">11. Pellikonda</h3><p class="text-gray-600">West Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="KRISHNA" data-type="ROCK_CUT_MONASTERY"><a href="gopalapatnam_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/16A34A/FFFFFF?text=Rock-Cut" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-green-700"><h3 class="text-xl font-bold">12. Gopalapatnam</h3><p class="text-gray-600">Krishna District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="EAST_GODAVARI" data-type="ROCK_CUT_MONASTERY"><a href="kummarilova_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/16A34A/FFFFFF?text=Rock-Cut" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-green-700"><h3 class="text-xl font-bold">13. Kummarilova</h3><p class="text-gray-600">East Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="WEST_GODAVARI" data-type="LARGE_MONASTERY"><a href="kodavali_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">14. Kodavali</h3><p class="text-gray-600">West Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="EAST_GODAVARI" data-type="LARGE_MONASTERY"><a href="pithapuram_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">15. Pithapuram</h3><p class="text-gray-600">East Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="EAST_GODAVARI" data-type="LARGE_MONASTERY"><a href="adurru_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">16. Adurru (Razole)</h3><p class="text-gray-600">East Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="WEST_GODAVARI" data-type="LARGE_MONASTERY"><a href="kaavaparam_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">17. Kaavaparam</h3><p class="text-gray-600">West Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="GUNTUR" data-type="LARGE_MONASTERY"><a href="abigolanu_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">18. Abigolanu</h3><p class="text-gray-600">Guntur District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="WEST_GODAVARI" data-type="STUPA"><a href="guntupalle_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">19. Guntupalle</h3><p class="text-gray-600">West Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="WEST_GODAVARI" data-type="STUPA"><a href="pedavegi_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">20. Pedavegi</h3><p class="text-gray-600">West Godavari District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="KRISHNA" data-type="STUPA"><a href="gudivada_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">21. Gudivada</h3><p class="text-gray-600">Krishna District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="KRISHNA" data-type="STUPA"><a href="ghantasala_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">22. Ghantasala</h3><p class="text-gray-600">Krishna District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="BAPATLA" data-type="STUPA"><a href="bhattiprolu_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">23. Bhattiprolu</h3><p class="text-gray-600">Bapatla District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="GUNTUR" data-type="STUPA"><a href="alluru_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">24. Alluru</h3><p class="text-gray-600">Guntur District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="GUNTUR" data-type="STUPA"><a href="gummadidurrru_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">25. Gummadidurrru</h3><p class="text-gray-600">Guntur District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="GUNTUR" data-type="STUPA"><a href="mallepadu_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">26. Mallepadu (Tenali)</h3><p class="text-gray-600">Guntur District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="NTR" data-type="STUPA"><a href="jaggayyapeta_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">27. Jaggayyapeta</h3><p class="text-gray-600">NTR District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="PALNADU" data-type="STUPA"><a href="amaravati_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Mahastupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">28. Amaravati</h3><p class="text-gray-600">Palnadu District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="GUNTUR" data-type="STUPA"><a href="grandhasiri_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">29. Grandhasiri</h3><p class="text-gray-600">Guntur District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="PALNADU" data-type="STUPA"><a href="goli_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">30. Goli</h3><p class="text-gray-600">Palnadu District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="PALNADU" data-type="STUPA"><a href="nagarjunakonda_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">31. Nagarjunakonda</h3><p class="text-gray-600">Palnadu District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="PALNADU" data-type="STUPA"><a href="anupu_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">32. Anupu</h3><p class="text-gray-600">Palnadu District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="PRAKASAM" data-type="STUPA"><a href="chandavaram_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">33. Chandavaram</h3><p class="text-gray-600">Prakasam District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="KURNOOL" data-type="STUPA"><a href="jonnagiri_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">34. Jonnagiri</h3><p class="text-gray-600">Kurnool District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="KURNOOL" data-type="ROCK_EDICT"><a href="rajulamandagiri_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/2563EB/FFFFFF?text=Edict" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-blue-700"><h3 class="text-xl font-bold">35. Rajulamandagiri</h3><p class="text-gray-600">Kurnool District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="ANANTAPUR" data-type="ROCK_EDICT"><a href="erragudi_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/2563EB/FFFFFF?text=Edict" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-blue-700"><h3 class="text-xl font-bold">36. Erragudi</h3><p class="text-gray-600">Anantapur District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="YSR_KADAPA" data-type="STUPA"><a href="nandalur_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">37. Nandalur</h3><p class="text-gray-600">YSR Kadapa District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="SPSR_NELLORE" data-type="LARGE_MONASTERY"><a href="ramatirtham_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/DC2626/FFFFFF?text=Monastery" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-red-700"><h3 class="text-xl font-bold">38. Ramatirtham (Nellore)</h3><p class="text-gray-600">SPSR Nellore District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="SPSR_NELLORE" data-type="STUPA"><a href="uppugundur_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">39. Uppugundur</h3><p class="text-gray-600">SPSR Nellore District</p></div></div></a></div>
+                <div class="place-card-wrapper" data-district="PRAKASAM" data-type="STUPA"><a href="kanuparti_detail.html"><div class="place-card bg-white rounded-lg shadow-lg overflow-hidden"><img src="https://placehold.co/600x600/000000/FFFFFF?text=Stupa" class="w-full h-56 object-cover"><div class="p-5 border-t-4 border-black"><h3 class="text-xl font-bold">40. Kanuparti</h3><p class="text-gray-600">Prakasam District</p></div></div></a></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-buddha-dark text-gray-300">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-3 mb-4">
+                         <img src="APBALOGO.png" alt="APBA Logo" class="w-10 h-10 rounded-full bg-white p-1">
+                         <span class="text-xl font-bold text-white">AP Buddhist Association</span>
+                    </div>
+                    <p class="text-sm">Dedicated to preserving and propagating the noble teachings of the Buddha across Andhra Pradesh.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white uppercase tracking-wider">Quick Links</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-buddha-primary transition-colors">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-buddha-primary transition-colors">Programs</a></li>
+                        <li><a href="gallery.html" class="hover:text-buddha-primary transition-colors">Gallery</a></li>
+                        <li><a href="register.html" class="hover:text-buddha-primary transition-colors">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white uppercase tracking-wider">Contact Us</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li class="flex items-start"><span class="mr-2 mt-1">📍</span><span>Visakhapatnam,<br>Andhra Pradesh, India</span></li>
+                        <li class="flex items-start"><span class="mr-2 mt-1">✉️</span><a href="mailto:apbuddhistassociation@gmail.com" class="hover:text-buddha-primary">apbuddhistassociation@gmail.com</a></li>
+                        <li class="flex items-start"><span class="mr-2 mt-1">📞</span><span>+91 9885302547</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white uppercase tracking-wider">Follow Us</h3>
+                    <div class="flex mt-4 space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-buddha-primary"><span class="sr-only">Facebook</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                        <a href="#" class="text-gray-400 hover:text-buddha-primary"><span class="sr-only">YouTube</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.78 22 12 22 12s0 3.22-.42 4.814a2.506 2.506 0 0 1-1.768 1.768c-1.594.42-7.812.42-7.812.42s-6.218 0-7.812-.42a2.506 2.506 0 0 1-1.768-1.768C2 15.22 2 12 2 12s0-3.22.42-4.814a2.506 2.506 0 0 1 1.768-1.768C5.782 5 12 5 12 5s6.218 0 7.812.418ZM15.194 12 10 15.194V8.806L15.194 12Z" clip-rule="evenodd" /></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center">
+                <p class="text-sm text-gray-400">&copy; 2025 Andhra Pradesh Buddhist Association. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

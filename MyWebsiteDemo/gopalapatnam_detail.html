@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>గోపాలపట్నం బౌద్ధ ఆరామం - కృష్ణా జిల్లా</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Common Fonts: GIDUGU */
+        @import url('https://fonts.googleapis.com/css2?family=Gidugu&family=Inter:wght@100..900&display=swap');
+        
+        /* Custom Colors based on your project */
+        :root {
+            --buddha-primary: #FF7043; 
+            --buddha-secondary: #4CAF50; 
+            --buddha-dark: #38251E; 
+            --buddha-light: #FFC300;
+        }
+        .border-buddha-secondary { border-color: var(--buddha-secondary); }
+        .text-buddha-secondary { color: var(--buddha-secondary); }
+        .bg-buddha-secondary { background-color: var(--buddha-secondary); }
+        .hover\:bg-buddha-secondary\/90:hover { background-color: rgba(76, 175, 80, 0.9); }
+        .border-buddha-primary { border-color: var(--buddha-primary); }
+        .text-buddha-primary { color: var(--buddha-primary); }
+
+
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        body.lang-te * { font-family: 'Gidugu', 'Inter', sans-serif !important; }
+        
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+        
+        .header-section { background-color: #4CAF50; color: white; padding: 3rem 1rem; }
+        .detail-card { background-color: white; border-radius: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* Map and Slider styles (Kept minimal for template) */
+        .map-container { overflow: hidden; padding-bottom: 45%; position: relative; height: 0; }
+        .map-container iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+        .slider-container { max-width: 100%; height: 400px; /* Example height */ background-color: #ddd; }
+    </style>
+</head>
+<body class="lang-te">
+
+    <div class="header-section text-center">
+        <h1 class="text-4xl font-black mb-2">
+            <span class="content-te" id="site-name-te">గోపాలపట్నం బౌద్ధ ఆరామం</span>
+            <span class="content-en" id="site-name-en">Gopalapatnam Buddhist Monastery Site</span>
+        </h1>
+        <p class="text-lg font-medium">
+            <span class="content-te" id="site-location-te">కృష్ణా జిల్లా, ఆంధ్రప్రదేశ్ (మ్యాప్ సంఖ్య: 12)</span>
+            <span class="content-en" id="site-location-en">Krishna District, Andhra Pradesh (Map No: 12)</span>
+        </p>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <section class="detail-card p-6 mb-8 border-l-8 border-buddha-secondary">
+            
+            <h2 class="text-2xl font-bold text-buddha-dark mb-4 border-b pb-2">
+                <span class="content-te">రాతి గుహల ఆరామం స్థలం</span>
+                <span class="content-en">Rock Cut Monastery Site</span>
+            </h2>
+            
+            <h2 class="text-2xl font-bold text-buddha-secondary mb-4 border-b pb-2">
+                <span class="content-te">చరిత్ర మరియు ప్రాముఖ్యత</span>
+                <span class="content-en">History and Significance</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 text-lg">
+                
+                <p class="font-bold text-xl text-buddha-primary">
+                    <span class="content-te">స్థల చరిత్ర (Site History)</span>
+                    <span class="content-en">Site History</span>
+                </p>
+                <p>
+                    <span class="content-te" id="history-te">గోపాలపట్నం కృష్ణా జిల్లాలోని ఒక రాతి గుహల బౌద్ధారామం. ఈ స్థలం కృష్ణా నది డెల్టా ప్రాంతానికి మరియు సముద్ర తీరానికి దగ్గరగా ఉండటం వలన, ఇక్కడి గుహలు బౌద్ధ భిక్షువులకు ఏకాంత ధ్యానానికి మరియు ఆచరణకు కీలక కేంద్రంగా ఉపయోగపడ్డాయి. ఈ ఆరామం క్రీ.పూ. 2వ శతాబ్దం నుండి క్రీ.శ. 3వ శతాబ్దం మధ్య వృద్ధి చెంది ఉండవచ్చు, ముఖ్యంగా శాతవాహనుల పాలనలో.</span>
+                    <span class="content-en" id="history-en">Gopalapatnam is a rock-cut Buddhist monastery site located in the Krishna district. Due to its proximity to the Krishna River delta and the coastline, these caves served as a key center for Buddhist monks seeking solitude for meditation and practice. The monastery may have flourished between the 2nd century BCE and the 3rd century CE, particularly under the Satavahana rule.</span>
+                </p>
+                
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">ముఖ్య ఆవిష్కరణలు</span>
+                    <span class="content-en">Key Discoveries</span>
+                </p>
+                <ul class="list-disc list-inside ml-4 space-y-2">
+                    <li class="content-te">త్రవ్వకాలలో ఇక్కడ రాతితో చెక్కబడిన విహార గదులు మరియు చిన్న చైత్య గృహాల (Chaitya Grihas) పునాదులు లభించాయి.</li>
+                    <li class="content-en">Excavations revealed rock-cut monastic cells (Viharas) and the foundations of small Chaitya Grihas (prayer halls).</li>
+                    <li class="content-te">ఇతర తీరప్రాంత బౌద్ధ కేంద్రాల మాదిరిగానే, ఈ ప్రదేశం కూడా తీర వాణిజ్యంతో సంబంధాన్ని కలిగి ఉండేది.</li>
+                    <li class="content-en">Similar to other coastal Buddhist centers, this site may have also had connections with maritime trade activities.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="detail-card p-6 border-l-8 border-buddha-primary">
+            <h2 class="text-2xl font-bold text-buddha-primary mb-4 border-b pb-2">
+                <span class="content-te">స్థలం చిత్రాలు & మ్యాప్</span>
+                <span class="content-en">Images & Location Map</span>
+            </h2>
+
+            <div class="slider-container rounded-lg shadow-xl mb-6 flex items-center justify-center text-center text-gray-500">
+                <span class="content-te">చిత్రాలు లభ్యం కాలేదు - (స్లైడర్ కోసం ఇక్కడ చిత్రాలను ఉంచవచ్చు)</span>
+                <span class="content-en">Images not available - (Images for the slider can be placed here)</span>
+            </div>
+            
+            <p class="text-sm text-center text-gray-600 mt-2">
+                <span class="content-te">గోపాలపట్నం బౌద్ధ ఆరామం యొక్క అవశేషాల చిత్రం.</span>
+                <span class="content-en">Image showing the current remnants of Gopalapatnam Buddhist Monastery.</span>
+            </p>
+            
+            <div class="map-container mt-6">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11340.662121703276!2d80.35338166977539!3d16.574690300000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a490f8457220b33%3A0x6b106297079b76c8!2sAmaravathi%20Stupa!5e0!3m2!1sen!2sin!4v1709623863456!5m2!1sen!2sin" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <a href="places.html" class="inline-block bg-buddha-secondary text-white px-6 py-3 rounded-lg hover:bg-buddha-secondary/90">
+                <span class="content-te">వెనక్కి (బౌద్ధ స్థలాలు జాబితా)</span>
+                <span class="content-en">Back to Buddhist Places List</span>
+            </a>
+        </div>
+        
+    </main>
+    
+    <script>
+        // Language switching script remains here for functionality
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-te', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedLang = localStorage.getItem('apba_lang') || 'te';
+            setLanguage(storedLang);
+        });
+    </script>
+
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500">
+        © 2025 Andhra Pradesh Buddhist Association.
+    </footer>
+
+</body>
+</html>

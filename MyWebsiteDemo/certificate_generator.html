@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ఉపాసక సభ్యత్వం సర్టిఫికెట్ - ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043', /* Orange - మెయిన్ రంగు */
+                        'buddha-secondary': '#4CAF50', /* Green - సంఘం రంగు */
+                        'buddha-dark': '#38251E', /* Dark Brown/Black - మెనూ రంగు */
+                        'buddha-light': '#FFC300',
+                    },
+                    boxShadow: {
+                        'custom-orange': '0 10px 15px -3px rgba(255, 112, 67, 0.3), 0 4px 6px -2px rgba(255, 112, 67, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Ponnala:wght@400;700&family=Great+Vibes&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif; 
+            background-color: #f0f4f8; 
+            min-height: 100vh;
+            color: #38251E;
+        }
+        body.lang-te * {
+            font-family: 'Ponnala', 'Inter', sans-serif !important;
+        }
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+
+        /* Certificate specific styles */
+        #certificate-page {
+            background-color: #f0f4f8; /* Light background for the overall page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .certificate-container {
+            width: 100%;
+            max-width: 1000px; /* Adjust as needed for aspect ratio */
+            aspect-ratio: 10 / 7; /* Typical certificate aspect ratio (landscape) */
+            background-color: #ffffff; /* Fallback for background */
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden; /* Important to contain the background image */
+            display: flex; /* Make it a flex container */
+            flex-direction: column; /* Stack content vertically */
+            justify-content: space-between; /* Push header/footer to ends */
+            align-items: center; /* Center items horizontally if not full width */
+
+            /* --- NEW BACKGROUND STYLES --- */
+            background-image: url('certificate_background.jpg'); /* certificate_background.png */
+            background-size: 100% 100%; /* Stretch to cover */
+            background-repeat: no-repeat;
+            background-position: center center;
+            border-radius: 0; /* Remove any previous border-radius */
+            /* --- END NEW BACKGROUND STYLES --- */
+        }
+
+        .certificate-content {
+            position: relative;
+            z-index: 2; /* Ensures content is on top of the background image */
+            width: 100%; /* Allow content to take full width */
+            height: 100%; /* Allow content to take full height */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem; /* Add padding here for inner content */
+            box-sizing: border-box; /* Include padding in element's total width and height */
+        }
+
+
+        .script-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem; /* Larger for impact */
+            color: #38251E; /* Dark color for readability */
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .underline-hr {
+            border: none;
+            border-top: 3px solid #b78a28; /* Golden brown for the line */
+            width: 50%;
+            margin: 1rem auto 2rem auto;
+            position: relative;
+            top: -0.5rem; /* Adjust position slightly */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen lang-te">
+
+    <script>
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-te', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+            localStorage.setItem('apba_lang', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedLang = localStorage.getItem('apba_lang') || 'te';
+            setLanguage(storedLang);
+
+            const registered = localStorage.getItem('apba_individual_registered');
+            const memberName = localStorage.getItem('apba_individual_name');
+            const registrationDate = localStorage.getItem('apba_individual_date');
+            const registrationId = localStorage.getItem('apba_registration_id'); // Get the ID
+
+            if (registered === 'true' && memberName && registrationDate && registrationId) {
+                document.getElementById('member-name').textContent = memberName;
+                document.getElementById('certificate-date').textContent = registrationDate;
+                document.getElementById('registration-id').textContent = registrationId; // Display the ID
+                document.getElementById('download-section').classList.remove('hidden');
+            } else {
+                document.getElementById('not-registered-message').classList.remove('hidden');
+                document.getElementById('certificate-display').classList.add('hidden');
+                document.getElementById('download-section').classList.add('hidden');
+            }
+        });
+
+        function downloadCertificate() {
+            const certificateContainer = document.querySelector('.certificate-container');
+
+            html2canvas(certificateContainer, {
+                scale: 2, // Increase scale for higher resolution
+                useCORS: true, // Important if logos are from different domains
+                logging: true,
+                onclone: (document) => {
+                    // Temporarily hide the download button on the cloned document
+                    const downloadBtn = document.getElementById('download-certificate-btn');
+                    if (downloadBtn) {
+                        downloadBtn.style.display = 'none';
+                    }
+                    const backBtn = document.getElementById('back-to-registration-btn');
+                    if (backBtn) {
+                        backBtn.style.display = 'none';
+                    }
+                }
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.href = imgData;
+                link.download = 'APBA_Upasaka_Certificate.png';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Re-show the button after download
+                const downloadBtn = document.getElementById('download-certificate-btn');
+                if (downloadBtn) {
+                    downloadBtn.style.display = 'inline-flex';
+                }
+                const backBtn = document.getElementById('back-to-registration-btn');
+                if (backBtn) {
+                    backBtn.style.display = 'inline-flex';
+                }
+            }).catch(error => {
+                console.error("Error generating certificate:", error);
+                alert("సర్టిఫికెట్‌ను రూపొందించడంలో లోపం సంభవించింది. దయచేసి మళ్లీ ప్రయత్నించండి.");
+            });
+        }
+    </script>
+
+    <div class="top-bar flex justify-between items-center px-4 md:px-8">
+        <span class="text-sm">apbuddhistassociation@gmail.com</span>
+        <div class="flex items-center space-x-3">
+            <a href="#" class="text-sm font-semibold hover:underline" onclick="setLanguage('te'); return false;">తెలుగు</a>
+            <span class="text-sm">|</span>
+            <a href="#" class="text-sm hover:underline" onclick="setLanguage('en'); return false;">English</a>
+        </div>
+    </div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8 bg-white shadow-sm">
+        <div class="flex items-center space-x-4">
+            <img src="uploaded:image_273bad.png-5cbb135a-6333-4afa-8530-00b4a045604c" 
+                 alt="Andhra Pradesh Buddhist Association Logo" 
+                 class="w-12 h-12 rounded-full object-cover shadow-md"
+                 onerror="this.onerror=null; this.src='https://placehold.co/48x48/FF7043/ffffff?text=APBA';" />
+                 
+            <span class="text-xl md:text-2xl font-bold text-gray-800">
+                <span class="content-te">ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్</span>
+                <span class="content-en">Andhra Pradesh Buddhist Association</span>
+            </span>
+        </div>
+        
+        <div class="flex h-10 overflow-hidden rounded-md">
+            <div class="w-2 bg-blue-600"></div>
+            <div class="w-2 bg-yellow-400"></div>
+            <div class="w-2 bg-red-600"></div>
+            <div class="w-2 bg-white"></div>
+            <div class="w-2 bg-buddha-primary"></div>
+        </div>
+    </header>
+
+    <main id="certificate-page" class="flex-grow">
+        <div id="not-registered-message" class="hidden text-center p-8 bg-white rounded-lg shadow-md max-w-xl mx-auto my-8">
+            <p class="text-xl font-semibold text-red-600 mb-4">
+                <span class="content-te">మీరు ఇంకా సభ్యత్వం నమోదు చేసుకోలేదు.</span>
+                <span class="content-en">You have not registered for membership yet.</span>
+            </p>
+            <a href="upasaka_registration.html" class="inline-flex items-center px-6 py-3 text-lg font-semibold text-white bg-buddha-primary rounded-xl shadow-custom-orange hover:bg-buddha-primary/90 focus:ring-4 focus:ring-buddha-primary/50">
+                <span class="content-te">ఇప్పుడే నమోదు చేసుకోండి</span>
+                <span class="content-en">Register Now</span>
+            </a>
+        </div>
+
+        <div id="certificate-display" class="w-full max-w-4xl mx-auto my-8">
+            <div id="certificate-container" class="certificate-container">
+                <div class="certificate-content">
+                    <header class="flex justify-between items-start pt-8 px-12 relative z-10">
+                        <div class="flex flex-col items-center">
+                            <img src="APBALOGO.png" alt="APBA" class="w-21 h-20 object-contain">
+                            <span class="text-xs font-semibold mt-1 text-gray-800"></span>
+                        </div>
+                        <div class="text-center">
+                            <h1 class="text-4x1 font-bold text-gray-800">ANDHRA PRADESH BUDDHIST ASSOCIATION</h1>
+                            <p class="text-xl font-semibold text-buddha-primary mt-2">UPASAKA MEMBERSHIP CERTIFICATE</p>
+                            <p class="text-sm font-medium text-gray-700 mt-1">Reg. ID: <span id="registration-id" class="font-bold text-buddha-dark">N/A</span></p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <img src="upasaka.png" alt="Upasaka Seal" class="w-20 h-20 object-contain">
+                            <span class="text-xs font-semibold mt-1 text-gray-700"></span>
+                        </div>
+                    </header>
+
+                    <section class="text-center flex-grow flex flex-col justify-center items-center px-12 py-4">
+                        <p class="text-lg text-gray-700 mb-4">"This Certificate is proudly awarded to"</p>
+                        <h2 id="member-name" class="script-text text-center capitalize">
+                            </h2>
+                        <hr class="underline-hr">
+                        <p id="certificate-date" class="text-md text-gray-600 mt-2">
+                            </p>
+                        <p class="text-md text-gray-700 mt-8 leading-relaxed">
+                            for successfully completing their commitment to Dhamma and Sangha by registering as an official
+                            <span class="font-bold text-buddha-primary">Upasaka</span> member of the Andhra Pradesh Buddhist Association.
+                        </p>
+                    </section>
+
+                    <footer class="flex justify-between items-end pb-8 px-12 relative z-10">
+                        <div class="text-center">
+                            <img src="signature.png" alt="Signature" class="h-16 w-auto mx-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Bora Venugopal Goutham</p>
+                            <p class="text-xs text-gray-600">Founder & President, APBA</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-semibold text-gray-800">Dhamma Acharya</p>
+                            <p class="text-xs text-gray-600">Spiritual Advisor</p>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+
+            <div id="download-section" class="flex justify-center space-x-4 mt-8">
+                <button id="download-certificate-btn" onclick="downloadCertificate()" class="inline-flex items-center px-6 py-3 text-lg font-semibold text-white bg-buddha-secondary rounded-xl shadow-custom-orange hover:bg-buddha-secondary/90 focus:ring-4 focus:ring-buddha-secondary/50">
+                    <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H5a2 2 0 01-2-2v-8a2 2 0 012-2h5l2-2h2l2 2h5a2 2 0 012 2v8a2 2 0 01-2 2z"></path></svg>
+                    <span class="content-te">సర్టిఫికెట్ డౌన్‌లోడ్ చేయండి</span>
+                    <span class="content-en">Download Certificate</span>
+                </button>
+                <a href="upasaka_registration.html" id="back-to-registration-btn" class="inline-flex items-center px-6 py-3 text-lg font-semibold text-buddha-dark bg-gray-200 rounded-xl shadow-sm hover:bg-gray-300 focus:ring-4 focus:ring-gray-400">
+                    <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span class="content-te">మరొక నమోదు</span>
+                    <span class="content-en">Register Another</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500 bg-white border-t">
+        <span class="content-te">&copy; 2025 ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్. ధమ్మం శరణం గచ్ఛామి.</span>
+        <span class="content-en">&copy; 2025 Andhra Pradesh Buddhist Association. Dhammaṁ Saraṇaṁ Gacchāmi.</span>
+    </footer>
+
+</body>
+</html>

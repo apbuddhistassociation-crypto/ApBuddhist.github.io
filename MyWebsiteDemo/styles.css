@@ -1,0 +1,784 @@
+/* --- Global Styles and Variables --- */
+:root {
+    /* [ADJUSTED TO NEW ORANGE/BROWN THEME] Buddhist Flag Colors (Using new colors from your root) */
+    --buddhist-blue: #e77122;    /* Dark Orange/Brown (formerly Blue) */
+    --buddhist-yellow: #cccccc;  /* Light Gray/Yellow */
+    --buddhist-red: #666666;     /* Medium Gray */
+    --buddhist-white: #ffffff;   /* White (remains White) */
+    --buddhist-orange: #999999;  /* Grayish */
+    
+    /* Primary Theme Colors - Using your new Orange values */
+    --primary-color: #f57a33;     /* Main Orange for site theme */
+    --secondary-color: #ff9800;   /* Bright Orange/Yellow for accents */
+    --text-color: #333333;
+    --background-light: #f9f9f9;
+    --border-color: #e0e0e0;
+    --accent-color: var(--secondary-color); /* Alias for clarity */
+
+    /* Fonts: Mandali for Telugu, Merriweather for English content */
+    --font-te: 'Mandali', sans-serif;
+    --font-en: 'Merriweather', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-en);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-light);
+}
+
+/* Base font setup for bilingual content */
+.lang-te { font-family: var(--font-te); }
+.lang-en { font-family: var(--font-en); }
+
+.hidden { display: none !important; }
+
+/* --- Layout and Structure --- */
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padded {
+    padding: 60px 20px;
+}
+
+.content-main {
+    min-height: 70vh;
+}
+
+/* --- Header & Navigation --- */
+.top-header {
+    background-color: var(--primary-color);
+    color: var(--buddhist-white);
+    padding: 8px 0;
+    font-size: 0.9rem;
+}
+
+.top-header .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+
+.top-email {
+    display: flex;
+    align-items: center;
+}
+
+.top-email i {
+    margin-right: 8px;
+}
+
+/* ------------------------------------------------------------------- */
+/* Social Media & Language Switch Styling                              */
+/* ------------------------------------------------------------------- */
+
+.top-social {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+}
+
+/* Wrapper for social icons only to give them a white background */
+.social-icons-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--buddhist-white); 
+    border-radius: 4px;
+    padding: 0 5px; 
+}
+
+/* Style for Social Media Icons (Links) */
+.social-icons-wrapper a {
+    color: var(--primary-color); 
+    text-decoration: none;
+    padding: 5px 8px; 
+    transition: background-color 0.3s, color 0.3s;
+    display: inline-block;
+}
+
+/* Hover effect on Social Media Icons - Primary color highlight */
+.social-icons-wrapper a:hover {
+    background-color: var(--primary-color); 
+    color: var(--buddhist-yellow); 
+    border-radius: 4px;
+}
+
+/* Styling for Language Switches - Reverting to top-header color */
+.lang-switch {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--buddhist-white); 
+    text-decoration: none;
+    padding: 5px 8px;
+    transition: background-color 0.3s;
+    border-radius: 4px;
+}
+
+/* Active language switch should use the secondary color as seen in the image */
+.lang-switch.active {
+    background-color: var(--secondary-color); 
+    color: var(--text-color); 
+}
+
+/* Inactive language switch hover (e.g., Telugu on hover when English is active) */
+.lang-switch:not(.active):hover {
+    background-color: rgba(255, 255, 255, 0.2); 
+    color: var(--buddhist-white);
+}
+
+/* ------------------------------------------------------------------- */
+/* End of Social Media & Language Switch Styling                       */
+/* ------------------------------------------------------------------- */
+
+
+/* Brand Section (Logo and Flag) */
+.brand-section {
+    background-color: #ffffff;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand-section .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px; 
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+
+.site-title h1 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    line-height: 1.2;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------- */
+/* Buddhist Flag styling (Now using new color variables)               */
+/* ------------------------------------------------------------------- */
+
+.buddhist-flag-container {
+    display: flex;
+    position: relative; 
+    width: 150px;
+    height: 70px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.flag-stripe {
+    width: calc(100% / 5); 
+    height: 100%;
+}
+
+/* [FIXED] Using the classes from your HTML (blue, yellow, etc.) and new variables */
+.flag-stripe.blue { background-color: var(--buddhist-blue); }
+.flag-stripe.yellow { background-color: var(--buddhist-yellow); }
+.flag-stripe.red { background-color: var(--buddhist-red); }
+.flag-stripe.white { background-color: var(--buddhist-white); }
+.flag-stripe.orange { background-color: var(--buddhist-orange); }
+
+/* Dharmachakra Icon (Overlay) - Assuming you add the icon later */
+.dharmachakra {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%; 
+    height: 90%;
+    color: #ffffff; 
+    z-index: 10;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.flag-stripe.sixth-color {
+    display: none; /* Hide the mixed color stripe */
+}
+
+/* ------------------------------------------------------------------- */
+/* End of Buddhist Flag styling                                        */
+/* ------------------------------------------------------------------- */
+
+
+/* Main Navigation */
+.main-nav {
+    background-color: #333333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links-list {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0;
+}
+
+.nav-link, .nav-button {
+    color: var(--buddhist-white);
+    text-decoration: none;
+    padding: 15px 20px;
+    text-align: center;
+    transition: background-color 0.3s;
+    font-weight: 700;
+    display: block;
+}
+
+.nav-link:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+    background-color: var(--primary-color);
+    color: var(--buddhist-yellow);
+}
+
+.nav-button {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 8px 20px;
+    margin: 10px 0;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.nav-button:hover {
+    background-color: #ffb74d; 
+    transform: translateY(-2px);
+}
+
+/* --- Hero Section - Base Container (Home Page Slider) --- */
+.hero-slider {
+    position: relative;
+    height: 500px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+.hero-slide {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0; 
+    transition: opacity 1.5s ease-in-out; 
+}
+
+.hero-slide.active {
+    opacity: 1; 
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 5; 
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--buddhist-white);
+    max-width: 900px;
+    z-index: 10;
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--buddhist-yellow);
+    font-family: var(--font-te);
+}
+
+.hero-headline {
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.primary-cta {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: 2px solid var(--secondary-color);
+}
+
+.primary-cta:hover {
+    background-color: #ffb74d;
+    transform: translateY(-3px);
+}
+
+.secondary-cta {
+    background-color: transparent;
+    color: var(--buddhist-white);
+    border: 2px solid var(--buddhist-white);
+}
+
+.secondary-cta:hover {
+    background-color: var(--buddhist-white);
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.cta-button i {
+    margin-right: 8px;
+}
+
+/* Small CTA for cards */
+.small-cta {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    border-radius: 20px;
+}
+
+/* --- Section Content --- */
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    display: inline-block;
+    padding-bottom: 10px;
+    width: auto;
+}
+
+/* Mission Section (Home Page) */
+#mission-summary {
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.mission-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    border-top: 5px solid var(--secondary-color);
+}
+
+.mission-icon i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.mission-heading {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.text-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 15px;
+    display: inline-block;
+    transition: color 0.3s;
+}
+
+.text-link:hover {
+    color: var(--secondary-color);
+}
+
+/* Updates Grid Section */
+.update-section {
+    background-color: var(--background-light);
+}
+
+.update-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.card-title i {
+    color: var(--secondary-color);
+    margin-right: 10px;
+}
+
+.event-date {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--buddhist-red);
+    margin-bottom: 10px;
+}
+
+/* Featured Sites Grid Section */
+.site-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.site-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.site-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transform: scale(1.02);
+}
+
+.site-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.site-card h3 {
+    padding: 15px 15px 5px 15px;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.site-card p {
+    padding: 0 15px 20px 15px;
+    font-size: 0.95rem;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #333333;
+    color: #aaaaaa;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ================================================= */
+/* --- About Us Page Specific Styles (Added/Fixed) --- */
+/* ================================================= */
+
+/* Static Hero Section (Used on About, Programs, etc.) */
+.page-hero-static {
+    background-color: var(--primary-color); 
+    background-image: url('slide-1.jpg'); /* Use a static image or a pattern */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 100px 20px; 
+    min-height: 250px; 
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+.page-hero-static .hero-content {
+    max-width: 1000px;
+}
+
+.page-hero-static .hero-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7); 
+    z-index: 1;
+}
+
+.page-hero-static .hero-headline {
+    color: var(--buddhist-white);
+    font-size: 2.5rem !important; 
+    margin-bottom: 5px;
+    z-index: 5;
+    position: relative;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--buddhist-yellow);
+    z-index: 5;
+    position: relative;
+}
+
+/* Main Content Section Styling */
+.section-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px; /* Increased padding for better spacing */
+}
+
+/* Introduction Card (APBA Parichayam) */
+#main-about .card {
+    border: none;
+    border-left: 5px solid var(--secondary-color);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Table Styling for Organizational Details */
+.table-data {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    font-size: 1.05em;
+}
+
+.table-data th, .table-data td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-data th {
+    background-color: var(--background-light);
+    color: var(--primary-color);
+    width: 35%; 
+    font-weight: 700;
+}
+
+.table-data td {
+    background-color: #ffffff;
+    color: var(--text-color);
+}
+
+/* Mission, Vision, Objective Card */
+#mission-vision .card h3 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* Core Activities Section - Special Background */
+#core-activities {
+    background-color: var(--primary-color);
+    color: var(--buddhist-white);
+    padding: 60px 20px;
+}
+
+#core-activities .card {
+    padding: 30px;
+}
+
+#core-activities .card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+#core-activities .card ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-color);
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+#core-activities .card ul li i {
+    color: var(--secondary-color);
+    margin-top: 5px;
+    font-size: 1.2em;
+}
+
+/* Leadership List Styling */
+.leader-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+
+.leader-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.1em;
+}
+
+.leader-list li:last-child {
+    border-bottom: none;
+}
+
+.leader-list strong {
+    color: var(--secondary-color);
+}
+
+/* Contact Info Card */
+#contact-info .contact-info {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#contact-info .contact-info p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#contact-info .contact-info p i {
+    color: var(--primary-color);
+    font-size: 1.2em;
+}
+
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 900px) {
+    .hero-headline {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-section .header-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .logo-area {
+        margin-bottom: 15px;
+    }
+
+    .site-title h1 {
+        font-size: 1.3rem;
+    }
+
+    .buddhist-flag-container {
+        width: 100%;
+        max-width: 300px;
+        height: 40px;
+    }
+    
+    .nav-links-list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-link, .nav-button {
+        padding: 10px 15px;
+        flex-grow: 1; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .nav-button {
+        width: 100%;
+        margin-top: 5px;
+        margin-bottom: 10px;
+    }
+
+    .hero-slider {
+        height: 400px;
+    }
+    
+    .hero-headline {
+        font-size: 1.8rem;
+    }
+
+    .cta-button {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-left: 0 !important;
+        margin-bottom: 10px;
+    }
+
+    .top-header .header-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .top-social {
+        padding: 5px 10px; 
+    }
+    
+    /* Media Query adjustments for About page table on smaller screens */
+    .table-data th, .table-data td {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: none;
+        padding: 8px 15px;
+    }
+    .table-data th {
+        background-color: #f0f0f0;
+        border-top: 1px solid var(--border-color);
+    }
+    .table-data td {
+        border-bottom: 1px solid var(--border-color);
+    }
+}

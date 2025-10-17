@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>బొజ్జన్నకొండ బౌద్ధ ఆరామం - అనకాపల్లి జిల్లా</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Common Fonts: GIDUGU */
+        @import url('https://fonts.googleapis.com/css2?family=Gidugu&family=Inter:wght@100..900&display=swap');
+        
+        /* Custom Colors based on the Amaravati Style (ORANGE/CYAN) */
+        :root {
+            --buddha-primary: #FF9800; /* Orange - Amaravati style Primary */
+            --buddha-secondary: #00BCD4; /* Cyan/Turquoise - Amaravati style Secondary */
+        }
+        .border-buddha-secondary { border-color: var(--buddha-secondary); }
+        .text-buddha-secondary { color: var(--buddha-secondary); }
+        .bg-buddha-secondary { background-color: var(--buddha-secondary); }
+        .hover\:bg-buddha-secondary\/90:hover { background-color: rgba(0, 188, 212, 0.9); }
+
+        .border-buddha-primary { border-color: var(--buddha-primary); }
+        .text-buddha-primary { color: var(--buddha-primary); }
+
+
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        body.lang-te * { font-family: 'Gidugu', 'Inter', sans-serif !important; }
+        
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+        
+        /* Header section matching the Amaravati detail style: #e05809 */
+        .header-section { background-color: #e05809; color: white; padding: 3rem 1rem; }
+        .detail-card { background-color: white; border-radius: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* Map and Slider styles (Kept minimal for template) */
+        .map-container { overflow: hidden; padding-bottom: 45%; position: relative; height: 0; }
+        .map-container iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+        .slider-container { max-width: 100%; height: 400px; /* Example height */ background-color: #ddd; }
+    </style>
+</head>
+<body class="lang-te">
+
+    <div class="header-section text-center">
+        <h1 class="text-4xl font-black mb-2">
+            <span class="content-te" id="site-name-te">బొజ్జన్నకొండ బౌద్ధ ఆరామం</span>
+            <span class="content-en" id="site-name-en">Bojjannakonda Buddhist Monastery Site</span>
+        </h1>
+        <p class="text-lg font-medium">
+            <span class="content-te" id="site-location-te">అనకాపల్లి జిల్లా, ఆంధ్రప్రదేశ్ (మ్యాప్ సంఖ్య: 10)</span>
+            <span class="content-en" id="site-location-en">Anakapalle District, Andhra Pradesh (Map No: 10)</span>
+        </p>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <section class="detail-card p-6 mb-8 border-l-8 border-buddha-secondary">
+            
+            <h2 class="text-2xl font-bold text-buddha-secondary mb-4 border-b pb-2">
+                <span class="content-te">చరిత్ర మరియు ప్రాముఖ్యత</span>
+                <span class="content-en">History and Significance</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 text-lg">
+                
+                <p class="font-bold text-xl text-buddha-primary">
+                    <span class="content-te">స్థల చరిత్ర (Site History)</span>
+                    <span class="content-en">Site History</span>
+                </p>
+                <p>
+                    <span class="content-te" id="history-te">బొజ్జన్నకొండ మరియు లింగాలకొండ అనే రెండు రాతి గుహలు అనకాపల్లి జిల్లాలోని **శంకరం (Sangharam)** గ్రామం దగ్గర ఉన్న ఆనుకొని ఉన్న కొండలపై ఉన్నాయి. ఈ ప్రాంతం **క్రీ.శ. 4వ మరియు 9వ శతాబ్దాల** మధ్య స్థాపించబడిందని భావిస్తున్నారు, ఆ సమయంలో బౌద్ధమతం శంకరం (సంగారామం) లో మెజారిటీ మతంగా ఉండేది. బొజ్జన్నకొండ అసలు పేరు **బుద్ధుని కొండ** (Buddina Konda). వైశాఖ పౌర్ణమిని ఇక్కడ పెద్ద ఎత్తున జరుపుకుంటారు.</span>
+                    <span class="content-en" id="history-en">Bojjannakonda and Lingalakonda are two rock-cut caves of Buddhist origin located on adjacent hillocks near **Sankaram** village in Anakapalle district. The sites are believed to have been established between the **4th and 9th centuries AD**, when Buddhism was the majority religion in Sankaram (Sangharam). The original name of Bojjannakonda is **Buddina Konda**. Vaisakha Pournami is celebrated on a large scale at Bojjannakonda.</span>
+                </p>
+
+                <p>
+                    <span class="content-te">**స్థలం:** శంకరం (Sangharam) అనే గ్రామం అనకాపల్లికి తూర్పున సుమారు ఒక మైలు దూరంలో ఉంది. గ్రామానికి ఉత్తరాన ఉన్న కొండలలో తూర్పున ఉన్నది బొజ్జన్నకొండ, పశ్చిమాన ఉన్నది లింగాలకొండ. బౌద్ధ స్థాపనలకు ఈ గ్రామం పేరు **సంగారామం** (బౌద్ధారామం) నుండి వచ్చి ఉండవచ్చు.</span>
+                    <span class="content-en">**The Site:** Sankaram village is situated about a mile east of Anakapalle. The hill on the east is Bojjannakonda, and the one on the west is Lingalakonda. The name of the village Sankaram is evidently a corruption of **Sangharam** (Boudha-arama, i.e., vihara).</span>
+                </p>
+                
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">ముఖ్య ఆవిష్కరణలు మరియు లక్షణాలు</span>
+                    <span class="content-en">Key Discoveries and Features</span>
+                </p>
+                <ul class="list-disc list-inside ml-4 space-y-2">
+                    <li class="content-te">బొజ్జన్నకొండ కొండ రాతితో చెక్కబడిన **మహా స్తూపం** యొక్క వేదికల చుట్టూ ఉన్న ఏకశిలా స్తూపాలతో నిండి ఉంది. స్తూపం యొక్క గోపురం ఇటుకలతో నిర్మించబడింది.</li>
+                    <li class="content-en">Bojjannakonda is covered with **monolithic stupas** surrounding the rock-cut platforms of the Maha Stupa, whose dome is constructed of brick.</li>
+                    <li class="content-te">ఈ గుహను 1906 లో **అలెగ్జాండర్ రిమ్** ఆధ్వర్యంలో త్రవ్వకాలు జరిపారు. ఇది బౌద్ధమతం యొక్క **మూడు దశలను** (హీనయాన, మహాయాన మరియు వజ్రయాన) కలిగి ఉంది.</li>
+                    <li class="content-en">The cave, excavated by **Alexander Rim in 1906**, uniquely features all **three phases of Buddhism**: Hinayana, Mahayana, and Vajrayana.</li>
+                    <li class="content-te">ఒక ప్రధాన గుహలో **పదహారు స్తంభాలు** ఉన్నాయి, మధ్యలో ఏకశిలా స్తూపం మరియు దాని చుట్టూ **ప్రదక్షిణ-పథం** (pradakshina-patha) ఉంది. ఈ గుహకు పైన బుద్ధుని విగ్రహాలు చెక్కబడిన **పై అంతస్తు** ఉంది.</li>
+                    <li class="content-en">One main cave has **sixteen pillars** and features a monolithic stupa in the center surrounded by a pradakshina-patha. Above this cave is an upper story with figures of Buddha.</li>
+                    <li class="content-te">ఇక్కడ **సామ్రాట్ సముద్ర గుప్తుడి** కి చెందిన **ఒక బంగారు నాణెం**, తూర్పు చాళుక్య రాజు **విష్ణువర్ధన** కి చెందిన రాగి నాణేలు మరియు తరువాతి శాతవాహనుల గుర్రపు గుర్తుతో కూడిన సీసపు నాణెం లభించాయి.</li>
+                    <li class="content-en">Finds include **one gold coin** (belonging to **Samudra Gupta**, 4th century AD), copper coins of Eastern Chalukya king **Vishnuvardhana** (633 A.D.), and a lead coin with the impression of a horse, suggesting the site was active between the **2nd and 9th century A.D.**.</li>
+                    <li class="content-te">బొజ్జన్నకొండ, బావికొండ, తోట్లకొండ, పవురాలకొండలను యునెస్కో వారసత్వ ప్రదేశాలుగా ప్రకటించాలని **INTACH** అధికారులను కోరింది.</li>
+                    <li class="content-en">INTACH has appealed for the declaration of Bavikonda, Thotlakonda, Pavurallakonda, and Bojjannakonda as UNESCO heritage sites.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="detail-card p-6 border-l-8 border-buddha-primary">
+            <h2 class="text-2xl font-bold text-buddha-primary mb-4 border-b pb-2">
+                <span class="content-te">స్థలం చిత్రాలు & మ్యాప్</span>
+                <span class="content-en">Images & Location Map</span>
+            </h2>
+
+            <div class="slider-container rounded-lg shadow-xl mb-6 flex items-center justify-center text-center text-gray-500">
+                <span class="content-te">చిత్రాలు లభ్యం కాలేదు - (స్లైడర్ కోసం ఇక్కడ చిత్రాలను ఉంచవచ్చు)</span>
+                <span class="content-en">Images not available - (Images for the slider can be placed here)</span>
+            </div>
+            
+            <p class="text-sm text-center text-gray-600 mt-2">
+                <span class="content-te">బొజ్జన్నకొండ బౌద్ధ ఆరామం యొక్క అవశేషాల చిత్రం.</span>
+                <span class="content-en">Image showing the current remnants of Bojjannakonda Buddhist Monastery.</span>
+            </p>
+            
+            <div class="map-container mt-6">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.835470715104!2d83.01342617478028!3d17.71032128328109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3955682855f463%3A0x6b7727c08b6287e0!2sBojjannakonda%20Buddhist%20Monastery!5e0!3m2!1sen!2sin!4v1709403373739!5m2!1sen!2sin" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <a href="places.html" class="inline-block bg-buddha-secondary text-white px-6 py-3 rounded-lg hover:bg-buddha-secondary/90">
+                <span class="content-te">వెనక్కి (బౌద్ధ స్థలాలు జాబితా)</span>
+                <span class="content-en">Back to Buddhist Places List</span>
+            </a>
+        </div>
+        
+    </main>
+    
+    <script>
+        // Language switching script remains here for functionality
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-te', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedLang = localStorage.getItem('apba_lang') || 'te';
+            setLanguage(storedLang);
+        });
+        // Note: For full image slider functionality, you must include the slider-related JavaScript functions (initSlider, showSlide, changeSlide) here.
+    </script>
+
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500">
+        © 2025 Andhra Pradesh Buddhist Association.
+    </footer>
+
+</body>
+</html>

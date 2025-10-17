@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Association Registration - Andhra Pradesh Buddhist Association</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043', 
+                        'buddha-secondary': '#4CAF50', 
+                        'buddha-dark': '#38251E', 
+                        'buddha-light': '#FFC300',
+                    },
+                    boxShadow: {
+                        'custom-green': '0 10px 15px -3px rgba(76, 175, 80, 0.3), 0 4px 6px -2px rgba(76, 175, 80, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        .top-bar { background-color: #FF7043; color: white; padding: 0.5rem 1rem; }
+        .main-nav { background-color: white; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .menu-bar { background-color: #38251E; }
+        .menu-item { padding: 0.75rem 1.25rem; color: white; transition: background-color 0.2s; }
+        .menu-item:hover { background-color: #5a3b2b; }
+        .menu-item.active { background-color: #FF7043; font-weight: 600; }
+        .form-card { background-color: white; border-radius: 1.5rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        .form-input:focus { border-color: #4CAF50; box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.4); outline: none; }
+        .border-red-500 { border-color: #ef4444 !important; }
+        
+    </style>
+    <svg id="buddha_logo_svg" width="0" height="0">
+        <defs>
+            <symbol id="dharma_chakra" viewBox="0 0 512 512">
+                <circle cx="256" cy="256" r="256" fill="#FFC300"/><circle cx="256" cy="256" r="208" fill="#FF7043"/><circle cx="256" cy="256" r="64" fill="#000000"/><rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50"/><rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(30 256 256)"/><rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(60 256 256)"/><rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(90 256 256)"/><rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(120 256 256)"/><rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(150 256 256)"/>
+            </symbol>
+        </defs>
+    </svg>
+</head>
+<body class="flex flex-col">
+
+    <div class="top-bar flex justify-between items-center px-4 md:px-8">
+        <span class="text-sm">apbuddhistassociation@gmail.com</span>
+    </div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8">
+        <div class="flex items-center space-x-4">
+             <svg class="w-12 h-12 text-buddha-primary" viewBox="0 0 512 512"><use href="#dharma_chakra"></use></svg>
+            <span class="text-xl md:text-2xl font-bold text-gray-800">
+                Andhra Pradesh Buddhist Association
+            </span>
+        </div>
+        
+        <div class="flex h-10 overflow-hidden rounded-md">
+            <div class="w-2 bg-blue-600"></div><div class="w-2 bg-yellow-400"></div><div class="w-2 bg-red-600"></div><div class="w-2 bg-white"></div><div class="w-2 bg-buddha-primary"></div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-start">
+            <a href="index.html" class="menu-item">Home</a>
+            <a href="about.html" class="menu-item">About Us</a>
+            <a href="programs.html" class="menu-item">Programs</a>
+            <a href="places.html" class="menu-item">Buddhist Places</a>
+            <a href="register.html" class="menu-item active">Register</a>
+        </div>
+    </nav>
+    
+    <main class="flex-grow flex flex-col items-center p-4 sm:p-8 bg-gray-50">
+        <div class="w-full max-w-4xl">
+            <div class="form-card p-6 sm:p-10 border-t-8 border-buddha-secondary">
+                <header class="text-center mb-8">
+                    <h1 class="text-2xl sm:text-3xl font-black text-buddha-secondary border-b-2 border-buddha-secondary/50 pb-2 inline-block px-4">
+                        Buddhist Association Registration
+                    </h1>
+                    <p class="text-md sm:text-lg text-gray-600 mt-3">
+                        Please fill out the form with accurate organizational details.
+                    </p>
+                    <p id="message-box" class="text-sm text-red-500 mt-3 hidden"></p>
+                </header>
+                
+                <div id="registration-form-section">
+                    <form id="sangha-form" class="space-y-6">
+
+                        <div class="border-b border-gray-200 pb-4">
+                            <h2 class="text-xl font-bold text-buddha-dark mb-4">
+                                Association Details
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                
+                                <div>
+                                    <label for="sangha-name-te" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Organization Name (Telugu) *
+                                    </label>
+                                    <input type="text" id="sangha-name-te" name="Sangha Name TE" required
+                                           placeholder="E.g., ధమ్మ జ్యోతి బౌద్ధ అసోసియేషన్" 
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+                                
+                                <div>
+                                    <label for="sangha-name-en" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Organization Name (English) *
+                                    </label>
+                                    <input type="text" id="sangha-name-en" name="Sangha Name EN" required
+                                           placeholder="E.g., Dhamma Jyothi Buddhist Association" 
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+
+                                <div>
+                                    <label for="establishment-date" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Date of Establishment *
+                                    </label>
+                                    <input type="date" id="establishment-date" name="Establishment Date" required
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+
+                                <div>
+                                    <label for="sangha-type" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Type of Tradition *
+                                    </label>
+                                    <select id="sangha-type" name="Tradition Type" required
+                                            class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out bg-white">
+                                        <option value="">-- Select Type --</option>
+                                        <option value="Theravada">Theravada</option>
+                                        <option value="Mahayana">Mahayana</option>
+                                        <option value="Vajrayana">Vajrayana</option>
+                                        <option value="Ambedkarite">Ambedkarite</option>
+                                        <option value="Non-Sectarian">Non-Sectarian</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="member-count" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Total Active Members *
+                                    </label>
+                                    <input type="number" id="member-count" name="Active Members Count" required min="1"
+                                           placeholder="Number of members" 
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label for="mission-statement" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Mission Statement / Purpose *
+                                    </label>
+                                    <textarea id="mission-statement" name="Mission Statement" rows="3" required
+                                              placeholder="Briefly describe your organization's main goals and activities."
+                                              class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-200 pb-4">
+                            <h2 class="text-xl font-bold text-buddha-dark mb-4 mt-6">
+                                Primary Contact Person (President/Secretary)
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                
+                                <div>
+                                    <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Full Name *
+                                    </label>
+                                    <input type="text" id="contact-name" name="Contact Name" required
+                                           placeholder="Name of the contact person" 
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+                                
+                                <div>
+                                    <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Phone Number *
+                                    </label>
+                                    <input type="tel" id="contact-phone" name="Contact Phone" required
+                                           placeholder="+91 98765 43210"
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Email Address *
+                                    </label>
+                                    <input type="email" id="contact-email" name="Contact Email" required
+                                           placeholder="contact@associationname.org" 
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b border-gray-200 pb-4">
+                            <h2 class="text-xl font-bold text-buddha-dark mb-4 mt-6">
+                                Association Address
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                
+                                <div class="md:col-span-2">
+                                    <label for="address-line" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Full Address (Building, Street) *
+                                    </label>
+                                    <input type="text" id="address-line" name="Address" required
+                                           placeholder="Building name, Street name" 
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+
+                                <div>
+                                    <label for="city" class="block text-sm font-medium text-gray-700 mb-1">
+                                        City/Town *
+                                    </label>
+                                    <input type="text" id="city" name="City" required
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+                                
+                                <div>
+                                    <label for="state" class="block text-sm font-medium text-gray-700 mb-1">
+                                        State *
+                                    </label>
+                                    <input type="text" id="state" name="State" value="Andhra Pradesh" disabled
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out bg-gray-100 font-bold">
+                                </div>
+
+                                <div>
+                                    <label for="district-select" class="block text-sm font-medium text-gray-700 mb-1">
+                                        District *
+                                    </label>
+                                    <select id="district-en" name="District" required class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out bg-white">
+                                        <option value="">Select District</option>
+                                        <option value="Alluri Sitharama Raju">Alluri Sitharama Raju</option>
+                                        <option value="Anakapalli">Anakapalli</option>
+                                        <option value="Anantapur">Anantapur</option>
+                                        <option value="Annamayya">Annamayya</option>
+                                        <option value="Bapatla">Bapatla</option>
+                                        <option value="Chittoor">Chittoor</option>
+                                        <option value="East Godavari">East Godavari (Rajahmundry)</option>
+                                        <option value="Eluru">Eluru</option>
+                                        <option value="Guntur">Guntur</option>
+                                        <option value="Kakinada">Kakinada</option>
+                                        <option value="Konaseema">Konaseema</option>
+                                        <option value="Krishna">Krishna (Machilipatnam)</option>
+                                        <option value="Kurnool">Kurnool</option>
+                                        <option value="Nandyal">Nandyal</option>
+                                        <option value="NTR">NTR (Vijayawada)</option>
+                                        <option value="Palnadu">Palnadu</option>
+                                        <option value="Parvathipuram Manyam">Parvathipuram Manyam</option>
+                                        <option value="Prakasam">Prakasam (Ongole)</option>
+                                        <option value="Srikakulam">Srikakulam</option>
+                                        <option value="SPSR Nellore">SPSR Nellore</option>
+                                        <option value="Sri Sathya Sai">Sri Sathya Sai</option>
+                                        <option value="Tirupati">Tirupati</option>
+                                        <option value="Visakhapatnam">Visakhapatnam</option>
+                                        <option value="Vizianagaram">Vizianagaram</option>
+                                        <option value="West Godavari">West Godavari (Bhimavaram)</option>
+                                        <option value="YSR Kadapa">YSR Kadapa</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="pincode" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Pincode *
+                                    </label>
+                                    <input type="text" id="pincode" name="Pincode" required maxlength="6"
+                                           placeholder="E.g., 530003" 
+                                           class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-gray-200">
+                            <label class="flex items-start">
+                                <input type="checkbox" id="terms" name="terms" required class="form-checkbox text-buddha-secondary h-5 w-5 rounded mt-1">
+                                <span class="ml-3 text-sm font-medium text-gray-700">
+                                    I have read and agree to the terms and conditions of the Andhra Pradesh Buddhist Association. *
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit" id="submit-button" class="w-full inline-flex items-center justify-center px-6 py-3 text-lg font-semibold text-white bg-buddha-secondary rounded-xl shadow-custom-green hover:bg-buddha-secondary/90 focus:ring-4 focus:ring-buddha-secondary/50 transition duration-150 ease-in-out">
+                                Review Details
+                                <svg class="rtl:rotate-180 w-5 h-5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+                
+                <div id="confirmation-section" class="hidden text-center p-6 sm:p-10">
+                    
+                    <h2 class="text-3xl font-extrabold text-buddha-secondary mb-4">
+                        Your Entered Details (Confirmation)
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Please review the details below before finalizing your registration.
+                    </p>
+
+                    <div class="text-left max-w-lg mx-auto mb-8 bg-gray-50 p-4 rounded-lg shadow">
+                        <div id="review-details" class="space-y-2 text-sm text-gray-700">
+                            </div>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <button id="confirm-save-button" class="inline-flex items-center px-6 py-3 text-lg font-semibold text-white bg-green-600 rounded-xl shadow-md hover:bg-green-700">
+                            Confirm & Save Registration
+                        </button>
+                        <button id="edit-button" class="inline-flex items-center px-6 py-3 text-lg font-semibold text-buddha-dark bg-gray-300 rounded-xl shadow-md hover:bg-gray-400">
+                            Edit Details
+                        </button>
+                    </div>
+
+                </div>
+                </div>
+        </div>
+    </main>
+    
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500 bg-white border-t">
+        &copy; 2025 Andhra Pradesh Buddhist Association. Dhammaṁ Saraṇaṁ Gacchāmi.
+    </footer>
+
+    <script>
+        // Your Google Apps Script Web app URL goes here
+        const SCRIPT_URL = 'YOUR_GOOGLE_SHEETS_WEB_APP_URL_HERE'; 
+        
+        let registrationDataForSheet = null;
+
+        // --- UTILITY FUNCTIONS ---
+        function getReadableLabel(name) {
+             // Simple version for English only
+            const labels = {
+                'Sangha Name TE': 'Association Name (Telugu)',
+                'Sangha Name EN': 'Association Name (English)',
+                'Establishment Date': 'Establishment Date',
+                'Tradition Type': 'Type of Tradition',
+                'Active Members Count': 'Total Active Members',
+                'Mission Statement': 'Mission Statement',
+                'Contact Name': 'Contact Person Name',
+                'Contact Phone': 'Phone Number',
+                'Contact Email': 'Email Address',
+                'Address': 'Full Address',
+                'City': 'City/Town',
+                'District': 'District',
+                'Pincode': 'Pincode',
+                'State': 'State',
+                'registrationID': 'Registration ID',
+            };
+            return labels[name] || name.replace(/([A-Z])/g, ' $1').trim();
+        }
+
+        function validateForm() {
+            const errors = [];
+            document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+            
+            const nameTe = document.getElementById('sangha-name-te').value.trim();
+            const nameEn = document.getElementById('sangha-name-en').value.trim();
+            if (nameTe.length < 5 || nameEn.length < 5) {
+                errors.push("Organization Name (Telugu & English) must be at least 5 characters long.");
+                if (nameTe.length < 5) document.getElementById('sangha-name-te').classList.add('border-red-500');
+                if (nameEn.length < 5) document.getElementById('sangha-name-en').classList.add('border-red-500');
+            }
+
+            const phone = document.getElementById('contact-phone').value.trim();
+            if (!/^\+?\d{10,12}$/.test(phone)) {
+                errors.push("The contact phone number is invalid.");
+                document.getElementById('contact-phone').classList.add('border-red-500');
+            }
+            
+            const email = document.getElementById('contact-email').value.trim();
+            if (!/\S+@\S+\.\S+/.test(email)) {
+                errors.push("The contact email address is invalid.");
+                document.getElementById('contact-email').classList.add('border-red-500');
+            }
+
+            if (errors.length > 0) {
+                window.scrollTo(0, 0); 
+                document.getElementById('message-box').textContent = "Registration failed. Please correct the errors.";
+                document.getElementById('message-box').classList.remove('hidden');
+                alert("Registration failed. Please correct the following errors:\n" + errors.join('\n'));
+                return false;
+            }
+            return true;
+        }
+        
+        // --- STEP 1: Process Form and Show Confirmation ---
+        document.getElementById('sangha-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            if (!validateForm()) return;
+
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            let counter = parseInt(localStorage.getItem('apba_sangha_reg_counter')) || 100; 
+            const year = new Date().getFullYear();
+            const tempRegistrationID = `APBA/${year}/S-${counter + 1}`; 
+            
+            formData.append('registrationID', tempRegistrationID);
+            registrationDataForSheet = formData; 
+
+            const reviewDetails = document.getElementById('review-details');
+            reviewDetails.innerHTML = '';
+            
+            for (let [key, value] of formData.entries()) {
+                if (key === 'terms' || value instanceof File) continue;
+
+                reviewDetails.innerHTML += `
+                    <div class="flex justify-between border-b border-gray-200 py-1">
+                        <span class="font-medium w-1/2">${getReadableLabel(key)}:</span>
+                        <span class="w-1/2 text-right font-bold break-words">${value}</span>
+                    </div>
+                `;
+            }
+            
+            reviewDetails.innerHTML += `
+                <div class="flex justify-between border-b border-gray-200 py-1">
+                    <span class="font-medium w-1/2">Registration ID:</span>
+                    <span class="w-1/2 text-right font-bold text-buddha-secondary">${tempRegistrationID}</span>
+                </div>
+                <div class="flex justify-between py-1 text-red-600 font-bold">
+                    <span class="w-full text-center mt-3">Note: Files are not saved to Google Sheets.</span>
+                </div>
+            `;
+
+            document.getElementById('registration-form-section').classList.add('hidden');
+            document.getElementById('confirmation-section').classList.remove('hidden');
+            document.getElementById('message-box').classList.add('hidden');
+            window.scrollTo(0, 0); 
+        });
+
+
+        // --- STEP 2: Handle Final Confirmation and Save ---
+        document.getElementById('confirm-save-button').addEventListener('click', async function() {
+            const button = this;
+            button.disabled = true;
+            button.innerHTML = 'Saving...'; 
+            
+            let counter = parseInt(localStorage.getItem('apba_sangha_reg_counter')) || 100; 
+            counter++;
+            localStorage.setItem('apba_sangha_reg_counter', counter); 
+            
+            const registrationID = registrationDataForSheet.get('registrationID'); 
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    body: registrationDataForSheet
+                });
+
+                document.getElementById('confirmation-section').innerHTML = `
+                    <div class="p-8 bg-green-100 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-bold text-green-700 mb-2">Registration Successful!</h3>
+                        <p class="text-lg text-green-800">
+                            Your Association Registration ID: 
+                            <span class="font-extrabold text-buddha-secondary">${registrationID}</span>
+                        </p>
+                        <p class="mt-4 text-gray-700">Thank you. Please register another association if needed.</p>
+                        <a href="register.html" class="mt-6 inline-flex items-center px-6 py-3 text-lg font-semibold text-white bg-buddha-primary rounded-xl hover:bg-buddha-primary/90">
+                           Go to Home Page
+                        </a>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Google Sheets Final Submission Error:', error);
+                
+                document.getElementById('confirmation-section').innerHTML = `
+                    <div class="p-8 bg-red-100 rounded-xl shadow-md">
+                         <h3 class="text-2xl font-bold text-red-700 mb-2">Registration Failed!</h3>
+                        <p class="text-lg text-red-800">
+                            Data could not be saved online. Please check your internet connection and try again.
+                        </p>
+                        <button onclick="window.location.reload()" class="mt-6 inline-flex items-center px-6 py-3 text-lg font-semibold text-white bg-buddha-primary rounded-xl hover:bg-buddha-primary/90">
+                           Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        });
+
+        // --- STEP 3: Handle Edit Button ---
+        document.getElementById('edit-button').addEventListener('click', function() {
+            document.getElementById('registration-form-section').classList.remove('hidden');
+            document.getElementById('confirmation-section').classList.add('hidden');
+            document.getElementById('submit-button').innerHTML = 'Review Details';
+            document.getElementById('submit-button').disabled = false;
+        });
+
+    </script>
+</body>
+</html>

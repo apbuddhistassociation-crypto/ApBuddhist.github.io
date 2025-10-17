@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Registration - Andhra Pradesh Buddhist Association</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043', /* Orange */
+                        'buddha-secondary': '#4CAF50', /* Green */
+                        'buddha-dark': '#38251E', /* Dark Brown/Black */
+                        'buddha-light': '#FFC300',
+                    },
+                    boxShadow: {
+                        'custom-orange': '0 10px 15px -3px rgba(255, 112, 67, 0.3), 0 4px 6px -2px rgba(255, 112, 67, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif; 
+            background-color: #f0f4f8; 
+            min-height: 100vh;
+            color: #38251E;
+        }
+
+        /* Fixed Styles */
+        .top-bar { background-color: #FF7043; color: white; padding: 0.5rem 1rem; }
+        .main-nav { background-color: white; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .menu-bar { background-color: #38251E; }
+        .menu-item { padding: 0.75rem 1.25rem; color: white; transition: background-color 0.2s, text-decoration 0.2s; }
+        .menu-item:hover { background-color: #5a3b2b; }
+        .menu-item.active { 
+            background-color: #38251E; 
+            font-weight: 600; 
+            text-decoration: underline; 
+            text-underline-offset: 4px;
+        }
+
+        /* Form Card Styling */
+        .form-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom Input Focus State */
+        .form-input:focus {
+            border-color: #FF7043; /* buddha-primary */
+            box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.4); 
+            outline: none;
+        }
+        /* Validation Error State */
+        .border-red-500 {
+            border-color: #ef4444 !important;
+        }
+        
+        /* Register Button Click/Hover Effect */
+        .register-button-primary:hover {
+            background-color: #FF7043; 
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .register-button-primary {
+            transition: background-color 0.2s, transform 0.1s, text-decoration 0.2s;
+        }
+    </style>
+    <svg id="buddha_logo_svg" width="0" height="0">
+        <defs>
+            <symbol id="dharma_chakra" viewBox="0 0 512 512">
+                <circle cx="256" cy="256" r="256" fill="#FFC300"/>
+                <circle cx="256" cy="256" r="208" fill="#FF7043"/>
+                <circle cx="256" cy="256" r="64" fill="#000000"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(30 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(60 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(90 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(120 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(150 256 256)"/>
+            </symbol>
+        </defs>
+    </svg>
+</head>
+<body class="flex flex-col">
+
+    <div class="top-bar flex justify-between items-center px-4 md:px-8">
+        <span class="text-sm">apbuddhistassociation@gmail.com</span>
+    </div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8">
+        <div class="flex items-center space-x-4">
+             <svg class="w-12 h-12 text-buddha-primary" viewBox="0 0 512 512">
+                    <use href="#dharma_chakra"></use>
+             </svg>
+              <span class="text-xl md:text-2xl font-bold text-gray-800">
+                    Andhra Pradesh Buddhist Association
+            </span>
+        </div>
+        
+        <div class="flex h-10 overflow-hidden rounded-md">
+            <div class="w-2 bg-blue-600"></div>
+            <div class="w-2 bg-yellow-400"></div>
+            <div class="w-2 bg-red-600"></div>
+            <div class="w-2 bg-white"></div>
+            <div class="w-2 bg-buddha-primary"></div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-start">
+            <a href="index.html" class="menu-item">
+                Home
+            </a>
+            <a href="about.html" class="menu-item">
+                About Us
+            </a>
+            <a href="programs.html" class="menu-item">
+                Programs
+            </a>
+            <a href="places.html" class="menu-item">
+                Buddhist Places
+            </a>
+            <a href="register.html" class="menu-item active">
+                Register
+            </a>
+        </div>
+    </nav>
+    
+    <main class="flex-grow flex flex-col items-center p-4 sm:p-8 bg-gray-50">
+        <div class="w-full max-w-4xl">
+            <div class="form-card p-6 sm:p-10 border-t-8 border-buddha-primary">
+                <header class="text-center mb-8">
+                    <h1 class="text-2xl sm:text-3xl font-black text-buddha-primary border-b-2 border-buddha-primary/50 pb-2 inline-block px-4 main-title">
+                        Individual Membership for Buddhist Devotees
+                    </h1>
+                    <p class="text-md sm:text-lg text-gray-600 mt-3">
+                        Please fill out the form with accurate details.
+                    </p>
+                </header>
+
+                <form id="upasaka-form" class="space-y-6" enctype="multipart/form-data">
+                    <div class="border-b border-gray-200 pb-4">
+                        <h2 class="text-xl font-bold text-buddha-dark mb-4">
+                            Personal Details
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <div>
+                                <label for="upasaka-title" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Upasaka Title
+                                </label>
+                                <input type="text" id="upasaka-title" name="upasakaTitle" value="UPASAKA / UPASIKA" disabled
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out bg-gray-100 font-bold text-buddha-secondary">
+                            </div>
+                            
+                            <div>
+                                <label for="full-name" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Full Name *
+                                </label>
+                                <input type="text" id="full-name" name="fullName" required
+                                       placeholder="E.g., Your Full Name" 
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+
+                            <div>
+                                <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Date of Birth *
+                                </label>
+                                <input type="date" id="dob" name="birthDate" required
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">
+                                    Gender *
+                                </label>
+                                <div class="flex space-x-6">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="gender" value="Male" required class="form-radio text-buddha-primary h-5 w-5" onclick="updateTitle('Male')">
+                                        <span class="ml-2 text-gray-700">Male</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="gender" value="Female" class="form-radio text-buddha-primary h-5 w-5" onclick="updateTitle('Female')">
+                                        <span class="ml-2 text-gray-700">Female</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="gender" value="Other" class="form-radio text-buddha-primary h-5 w-5" onclick="updateTitle('Other')">
+                                        <span class="ml-2 text-gray-700">Other</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-b border-gray-200 pb-4">
+                        <h2 class="text-xl font-bold text-buddha-dark mb-4 mt-6">
+                            Contact Details
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Phone Number *
+                                </label>
+                                <input type="tel" id="phone" name="phone" required
+                                       placeholder="E.g., +91 9876543210 (10-12 digits)" 
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Email
+                                </label>
+                                <input type="email" id="email" name="email"
+                                       placeholder="E.g., example@domain.com (Optional)" 
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+                            
+                            <div>
+                                <label for="aadhaar" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Aadhaar Number *
+                                </label>
+                                <input type="text" id="aadhaar" name="aadhar" required maxlength="12"
+                                       placeholder="Enter your 12-digit Aadhaar number" 
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+                            <div>
+                                <label for="qualification" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Qualification
+                                </label>
+                                <input type="text" id="qualification" name="qualification"
+                                       placeholder="E.g., B.Tech / M.A. / Intermediate" 
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-b border-gray-200 pb-4">
+                        <h2 class="text-xl font-bold text-buddha-dark mb-4 mt-6">
+                            Required Documents
+                        </h2>
+                        <p class="text-sm text-gray-600 mt-2 mb-4">
+                            These documents are essential for verification. (Files are not saved to Google Sheets; they are for local verification only.)
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="photo" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Passport Size Photo *
+                                </label>
+                                <input type="file" id="photo" name="photo" accept="image/*" required
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+                            <div>
+                                <label for="aadhar_copy" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Aadhaar Copy (PDF/JPG) *
+                                </label>
+                                <input type="file" id="aadhar_copy" name="aadhar_copy" accept=".pdf,image/*" required
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-b border-gray-200 pb-4">
+                        <h2 class="text-xl font-bold text-buddha-dark mb-4 mt-6">
+                            Residential Details
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <label for="address" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Full Address (H.No, Street) *
+                                </label>
+                                <textarea id="address" name="address" rows="3" required
+                                          placeholder="Enter full address including H.No, street name, landmark" 
+                                          class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out"></textarea>
+                            </div>
+
+                            <div>
+                                <label for="district" class="block text-sm font-medium text-gray-700 mb-1">
+                                    District *
+                                </label>
+                                <select id="district" name="district" required class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out bg-white">
+                                    <option value="">-- Select District --</option>
+                                    </select>
+                            </div>
+
+                            <div>
+                                <label for="mandal" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Mandal *
+                                </label>
+                                <select id="mandal" name="mandal" required class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out bg-white">
+                                    <option value="">-- Select a District First --</option>
+                                    </select>
+                            </div>
+                            <div>
+                                <label for="village" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Village / Town *
+                                </label>
+                                <input type="text" id="village" name="village" required
+                                       placeholder="E.g., Amaravati, Vizianagaram" 
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+
+                            <div>
+                                <label for="pincode" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Pincode *
+                                </label>
+                                <input type="text" id="pincode" name="pincode" required maxlength="6"
+                                       placeholder="6-digit Pincode" 
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pb-4">
+                        <h2 class="text-xl font-bold text-buddha-dark mb-4 mt-6">
+                            Dhamma Introduction & Dhamma Dāna
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="dhamma_date" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Date of Adopting Buddhism (Approx.)
+                                </label>
+                                <input type="date" id="dhamma_date" name="dhammaDate"
+                                       class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                            </div>
+                            
+                            <div class="flex items-center pt-3">
+                                <span class="text-lg font-semibold text-buddha-dark">
+                                    Dhamma Dāna:
+                                </span>
+                                <span class="ml-3 text-2xl font-extrabold text-buddha-primary" name="feeAmount">
+                                    ₹ 10 (Membership Fee)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-200">
+                        <label class="flex items-start">
+                            <input type="checkbox" id="terms" name="terms" required class="form-checkbox text-buddha-primary h-5 w-5 rounded mt-1">
+                            <span class="ml-3 text-sm font-medium text-gray-700">
+                                I have read and agree to the terms and conditions of the Andhra Pradesh Buddhist Association. *
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" id="submit-button" class="w-full register-button-primary inline-flex items-center justify-center px-6 py-3 text-lg font-semibold text-white bg-buddha-primary rounded-xl shadow-custom-orange focus:ring-4 focus:ring-buddha-primary/50">
+                            Complete Membership Registration
+                            <svg class="rtl:rotate-180 w-5 h-5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500 bg-white border-t">
+        &copy; 2025 Andhra Pradesh Buddhist Association. Dhammaṁ Saraṇaṁ Gacchāmi.
+    </footer>
+
+    <script>
+        // Paste your Google Apps Script URL here
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzRjkFgfFDJ9NYQevKzxKfl7AU2y7lpvE2HpJpLYHC_6FHnWhw7Y_mkh00qE1xhNdld/exec'; 
+
+        // 1. Updates the title based on gender
+        function updateTitle(gender) {
+            const titleElement = document.getElementById('upasaka-title');
+            let newTitle = '';
+            let colorClass = '';
+
+            if (gender === 'Male') {
+                newTitle = 'UPASAKA';
+                colorClass = 'text-buddha-secondary';
+            } else if (gender === 'Female') {
+                newTitle = 'UPASIKA';
+                colorClass = 'text-buddha-primary';
+            } else {
+                 newTitle = 'UPASAKA / UPASIKA';
+                 colorClass = 'text-buddha-dark';
+            }
+            
+            titleElement.value = newTitle;
+            titleElement.classList.remove('text-buddha-primary', 'text-buddha-secondary', 'text-buddha-dark');
+            titleElement.classList.add(colorClass);
+        }
+
+        // 2. Form Validation Function
+        function validateForm() {
+            const errors = [];
+            document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+
+            // a. Aadhaar Number Validation (12 digits, numbers only)
+            const aadhaar = document.getElementById('aadhaar').value.trim();
+            if (!/^\d{12}$/.test(aadhaar)) {
+                errors.push("Aadhaar Number must be exactly 12 digits.");
+                document.getElementById('aadhaar').classList.add('border-red-500');
+            }
+
+            // b. Phone Number Validation (10 to 12 digits)
+            const phone = document.getElementById('phone').value.trim();
+            if (!/^\+?\d{10,12}$/.test(phone)) {
+                errors.push("Phone number is invalid. (Must be 10 to 12 digits).");
+                document.getElementById('phone').classList.add('border-red-500');
+            }
+
+            // c. Full Name Validation (at least 3 characters)
+            const fullName = document.getElementById('full-name').value.trim();
+            if (fullName.length < 3) {
+                errors.push("Please enter a valid full name (at least 3 characters).");
+                document.getElementById('full-name').classList.add('border-red-500');
+            }
+            
+            // d. Gender Selection Check
+            const genderSelected = document.querySelector('input[name="gender"]:checked');
+            if (!genderSelected) {
+                 errors.push("Please select a gender.");
+            }
+
+            // e. Required File Upload Check
+            const photoFile = document.getElementById('photo');
+            const aadharCopyFile = document.getElementById('aadhar_copy');
+            if (photoFile.files.length === 0) {
+                 errors.push("Please upload a passport size photo.");
+                 photoFile.classList.add('border-red-500');
+            }
+            if (aadharCopyFile.files.length === 0) {
+                 errors.push("Please upload a copy of your Aadhaar.");
+                 aadharCopyFile.classList.add('border-red-500');
+            }
+
+            // f. Pincode Check
+            const pincode = document.getElementById('pincode').value.trim();
+            if (!/^\d{6}$/.test(pincode)) {
+                errors.push("Pincode must be exactly 6 digits.");
+                document.getElementById('pincode').classList.add('border-red-500');
+            }
+
+            if (errors.length > 0) {
+                window.scrollTo(0, 0); 
+                alert("Registration failed. Please correct the following errors:\n" + errors.join('\n'));
+                return false;
+            }
+            return true;
+        }
+
+        document.getElementById('upasaka-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            // STEP 1: Validation Check
+            if (!validateForm()) {
+                return; 
+            }
+
+            const submitButton = document.getElementById('submit-button');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Saving Data...';
+            
+            // 2. ID Generation & Local Storage Setup
+            let counter = parseInt(localStorage.getItem('apba_reg_counter')) || 1000; 
+            counter++;
+            localStorage.setItem('apba_reg_counter', counter); 
+            const year = new Date().getFullYear();
+            const registrationID = `APBA/${year}/${counter}`;
+            
+            // 3. Form Data Collection
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Add custom data required by Google Sheet
+            formData.append('registrationID', registrationID);
+            formData.append('upasakaTitle', document.getElementById('upasaka-title').value); 
+            formData.append('feeAmount', '₹10 (Dhamma Dana)'); // Hardcoding fee for Google Sheet
+            formData.append('formType', 'individual'); // Crucial field for Apps Script
+            
+            // 4. Google Sheets Submission 
+            try {
+                // Files (photo, aadhar_copy) are IGNORED by this API method. Only text data is sent.
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    body: formData 
+                });
+
+                // 5. Save Data for Local Certificate Generation
+                const fullName = document.getElementById('full-name').value;
+                const dateString = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+                
+                localStorage.setItem('apba_individual_registered', 'true');
+                localStorage.setItem('apba_individual_name', fullName);
+                localStorage.setItem('apba_individual_date', dateString);
+                localStorage.setItem('apba_registration_id', registrationID); 
+
+                // 6. Success Message & Redirect
+                alert("Registration successful! Your data has been saved to Google Sheets. Registration ID: " + registrationID);
+                window.location.href = 'certificate_generator.html'; 
+
+            } catch (error) {
+                console.error('Google Sheets Submission Error:', error);
+                
+                // --- FALLBACK LOGIC ---
+                const fullName = document.getElementById('full-name').value;
+                const dateString = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+                localStorage.setItem('apba_individual_registered', 'true');
+                localStorage.setItem('apba_individual_name', fullName);
+                localStorage.setItem('apba_individual_date', dateString);
+                localStorage.setItem('apba_registration_id', registrationID); 
+                
+                alert("Note: There might have been an internet error when submitting to Google Sheets, but your Registration ID was generated locally: " + registrationID);
+                window.location.href = 'certificate_generator.html';
+
+            } finally {
+                 submitButton.disabled = false;
+                 submitButton.textContent = 'Complete Membership Registration';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial title placeholder on load
+            updateTitle('Initial');
+            
+             // Add event listener to update title instantly when gender is changed
+            document.querySelectorAll('input[name="gender"]').forEach(radio => {
+                 radio.addEventListener('change', (e) => updateTitle(e.target.value));
+            });
+            
+            // --- START: SCRIPT FOR DISTRICT AND MANDAL DROPDOWNS ---
+            const mandalData = {
+                "Alluri Sitharama Raju": ["Kunavaram", "Chintur", "Vararamachandrapuram", "Munchingput", "Pedabayalu", "Dumbriguda", "Araku Valley", "Ananthagiri", "Hukumpeta", "Paderu", "Gangaraju Madugula", "Chintapalle", "Gudem Kothaveedhi", "Koyyuru", "Maredumilli", "Devipatnam", "Y Ramavaram", "Addateegala", "Rajavommangi", "Gangavaram", "Rampachodavaram", "Nellipaka"],
+                "Anakapalli": ["Nathavaram", "Golugonda", "Narsipatnam", "Rolugunta", "Ravikamatham", "Madugula", "Cheedikada", "Devarapalle", "K Kotapadu", "Sabbavaram", "Paravada", "Anakapalli", "Chodavaram", "Butchayyapeta", "Kotauratla", "Makavarapalem", "Kasimkota", "Munagapaka", "Atchutapuram", "Yelamanchili", "Nakkapalli", "Payakaraopeta", "S Rayavaram", "Rambilli"],
+                "Anantapur": ["D.Hirchal", "Rayadurg", "Kanekal", "Bommanahal", "Vidapanakal", "Guntakal", "Gooty", "Peddavadugur", "Yadiki", "Tadipatri", "Peddapappur", "Pamidi", "Vajrakarur", "Uravakonda", "Beluguppa", "Gummagatta", "Brahmasamudram", "Kalyandurg", "Atmakur", "Kudair", "Garladinne", "Singanamala", "Putlur", "Yellanur", "Narpala", "Bukkarayasamudram", "Anantapur", "Raptadu", "Settur", "Kundurpi", "Kambadur"],
+                "Annamayya": ["Galiveedu", "Chinnamandem", "Sambepalle", "T Sundupalle", "Rayachoti", "Lakkireddipalle", "Ramapuram", "Veeraballe", "Nandalur", "Penagaluru", "Chitvel", "Rajampet", "Pullampeta", "Obulavaripalle", "Kodur", "Mulakalacheruvu", "THAMBALLAPALLI", "Peddamandyam", "Gurramkonda", "Kalakada", "Kambhamvaripalle", "Pileru", "Kalikiri", "Valmikipuram", "Kurabalakota", "Peddathippasamudram", "B Kothakota", "Madanapalle", "Nimmanapalle", "Ramasamudram"],
+                "Bapatla": ["Tsundur", "Amruthalur", "Vemuru", "Kollur", "Bhattiprolu", "Cherukupalle", "Pittalavanipalem", "Karlapalem", "Bapatla", "Nizampatnam", "Nagaram", "Repalle", "Santhamaguluru", "Ballikuruva", "Martur", "Yeddanapudi", "Parchur", "Karamchedu", "Inkollu", "Janakavarampanguluru", "Addanki", "Korisapadu", "Chirala", "Vetapalem", "Chinaganjam"],
+                "Chittoor": ["Rompicherla", "Sodam", "Pulicherla", "Veduru Kuppam", "Nindra", "Vijaya Puram", "Nagari", "Karvetinagar", "Penumuru", "Puthalapattu", "Irala", "Somala", "Chowdepalle", "Punganur", "Pedda Panjani", "Gangavaram", "Thavanampalle", "Srirangarajapuram", "Gangadhara Nellore", "Chittoor", "Palamaner", "BAIREDDIPALLE", "Venkatagiri Kota", "Santhi Puram", "Gudi Palle", "Kuppam", "Rama Kuppam", "Bangarupalem", "Yadamari", "Gudipala", "Palasamudram"],
+                "East Godavari": ["Kunavaram", "Chintur", "Vararamachandrapuram", "Maredumilli", "Devipatnam", "Y Ramavaram", "Addateegala", "Rajavommangi", "Gangavaram", "Rampachodavaram", "Seethanagaram", "Gokavaram", "Korukonda", "Rajahmundry Urban", "Rajahmundry Rural", "Rajanagaram", "Rangampeta", "Biccavolu", "Anaparthy", "Kadiam", "Thallapudi", "Gopalapuram", "Nallajerla", "Devarapalle", "Kovvur", "Chagallu", "Nidadavole", "Undrajavaram", "Peravali", "Nellipaka"],
+                "Eluru": ["Velairpad", "Kukunoor", "Chintalapudi", "Lingapalem", "T Narasapuram", "Jeelugumilli", "Buttayagudem", "Polavaram", "Koyyalagudem", "Jangareddigudem", "Kamavarapukota", "Dwaraka Tirumala", "Unguturu", "Bhimadole", "Pedapadu", "Eluru", "Pedavegi", "Denduluru", "Nidamarru", "Ganapavaram", "Chatrai", "Musunuru", "Nuzvid", "Agiripalle", "Mandavalli", "Kaikalur", "Kalidindi", "Mudinepalli"],
+                "Guntur": ["Thullur", "Tadepalli", "Mangalagiri", "Tadikonda", "Phirangipuram", "Medikonduru", "Guntur", "Pedakakani", "Duggirala", "Kollipara", "Tenali", "Chebrole", "Vatticherukuru", "Prathipadu", "Pedanandipadu", "Kakumanu", "Ponnur"],
+                "Kakinada": ["Kotananduru", "Tuni", "Rowthulapudi", "Sankhavaram", "Yeleswaram", "Jaggampeta", "Kirlampudi", "Prathipadu", "Thondangi", "Gollaprolu", "Peddapuram", "Gandepalle", "Samalkota", "Pithapuram", "U.Kothapalli", "Kakinada (Rural)", "Kakinada (Urban)", "Pedapudi", "Karapa", "Kajuluru", "Thallarevu"],
+                "Konaseema": ["Atreyapuram", "Mandapeta", "Rayavaram", "Ramachandrapuram", "Alamuru", "Ravulapalem", "Kothapeta", "Kapileswarapuram", "K Gangavaram", "I. Polavaram", "Mummidivaram", "Ainavilli", "P Gannavaram", "Ambajipeta", "Mamidikuduru", "Razole", "Malikipuram", "Sakhinetipalle", "Allavaram", "Amalapuram", "Uppalaguptam", "Katrenikona"],
+                "Krishna": ["Bapulapadu", "Gannavaram", "Unguturu", "Nandivada", "Kruthivennu", "Bantumilli", "Gudivada", "Pedaparupudi", "Kankipadu", "Penamaluru", "Thotlavalluru", "Pamidimukkala", "Vuyyuru", "Pamarru", "Gudlavalleru", "Pedana", "Gudur", "Movva", "Ghantasala", "Machilipatnam", "Challapalli", "Mopidevi", "Avanigadda", "Nagayalanka", "Koduru"],
+                "Kurnool": ["Mantralayam", "KOSIGI", "KOWTHALAM", "Pedda Kadubur", "Yemmiganur", "Nandavaram", "GUDUR", "KURNOOL", "KODUMUR", "C.BELAGAL", "KALLUR", "Orvakal", "GONEGANDLA", "Adoni", "HOLAGUNDA", "HALAHARVI", "Alur", "Aspari", "DEVANAKONDA", "KRISHNAGIRI", "Veldurthi", "Pattikonda", "CHIPPAGIRI", "Maddikera East", "Tuggali"],
+                "Nandyal": ["Nandi Kotkur", "Pagidyala", "Jupadu Bungalow", "KOTHAPALLE", "Atmakur", "Pamulapadu", "Midthur", "BETHAMCHERLA", "Panyam", "GADIVEMULA", "Velgoddu", "BANDI ATMAKUR", "Nandyal", "Mahanandi", "Sirvel", "GOSPADU", "Banaganapalle", "DHONE", "Peapally", "OWK", "KOILKUNTLA", "DORNIPADU", "Uyyalawada", "Rudravaram", "Allagadda", "Sanjamala", "KOLIMIGUNDLA", "CHAGALAMARRI", "SRISAILAM"],
+                "NTR": ["Vatsavai", "Jaggayyapeta", "Penuganchiprolu", "Nandigama", "Veerullapadu", "Mylavaram", "Gampalagudem", "Tiruvuru", "A Konduru", "Reddigudem", "Vissannapet", "G Konduru", "Kanchikacherla", "Chandarlapadu", "Ibrahimpatnam", "Vijayawada Central", "Vijayawada Rural", "VIJAYAWADA EAST", "VIJAYAWADA NORTH", "VIJAYAWADA WEST"],
+                "Palnadu": ["Macherla", "Veldurthi", "Durgi", "Rentachintala", "Gurazala", "Dachepalle", "Karempudi", "Piduguralla", "Machavaram", "Bellamkonda", "Achampeta", "Krosuru", "Amaravathi", "Pedakurapadu", "Sattenapalle", "Rajupalem", "Nakarikallu", "Bollapalle", "Vinukonda", "Nuzendla", "Savalyapuram", "Ipuru", "Rompicherla", "Narasaraopeta", "Muppalla", "Nadendla", "Chilakaluripet", "Edlapadu"],
+                "Parvathipuram Manyam": ["Veeraghattam", "Seethampeta", "Bhamini", "Palakonda", "Vangara", "Komarada", "Gummalakshmipuram", "Kurupam", "Jiyyamma Valasa", "Garugubilli", "Parvathipuram", "Makkuva", "Seethanagaram", "Balijapeta", "Salur", "Pachipenta"],
+                "Prakasam": ["Yerragondapalem", "Pullalacheruvu", "Tripuranthakam", "Dornala", "Pedaaraveedu", "Donakonda", "Kurichedu", "Mundlamuru", "Darsi", "Markapur", "Ardhaveedu", "Cumbum", "Tarlapadu", "Konakanamitla", "Podili", "Thallur", "Naguluppalapadu", "Maddipadu", "Chimakurthi", "Marripudi", "Hanumanthunipadu", "Bestavaripeta", "Racherla", "Giddaluru", "Komarolu", "Veligandla", "Kanigiri", "Kondapi", "Santhanuthlapadu", "Ongole", "Kothapatnam", "Tangutur", "Zarugumilli", "Ponnaluru", "Pedacherlopalle", "Chadrasekarapuram", "Pamur", "Singarayakonda", "Ulavapadu"],
+                "SPSR Nellore": ["Voletivaripalem", "Kandukur", "Lingasamudram", "Gudluru", "Ulavapadu", "Seetharamapuram", "Udayagiri", "Varikuntapadu", "Kondapuram", "Jaladanki", "Kavali", "Bogole", "Kaligiri", "Vinjamur", "Duttalur", "Marripadu", "Atmakur", "Anumasamudrampeta", "Dagadarthi", "Allur", "VIDAVALUR", "Kodavalur", "Butchireddipalem", "Sangam", "Chejerla", "Ananthasagaram", "Kaluvoya", "Rapur", "PODALAKUR", "Nellore", "Kovur", "Indukurpet", "Thotapalligudur", "Muthukur", "Venkatachalam", "Manubolu", "Sydapuram", "Nellore Urban"],
+                "Sri Sathya Sai": ["Kanaganapalle", "Dharmavaram", "Bathalapalle", "Tadimarri", "Mudigubba", "Talupula", "Nambulipulikunta", "Gandlapenta", "Kadiri", "Nallamada", "Bukkapatnam", "Kothacheruvu", "Chenne Kothapalle", "Ramagiri", "Roddam", "Madakasira", "Amarapuram", "Gudibanda", "Rolla", "Agali", "Parigi", "Penu Konda", "Puttaparthi", "Obuladevaracheruvu", "Nallacheruvu", "Tanakal", "Amadagur", "Gorantla", "Somandepalle", "Hindupur", "Lepakshi", "Chilamathur"],
+                "Srikakulam": ["Kothuru", "Pathapatnam", "Meilaputti", "Palasa", "Mandasa", "Kanchili", "Ichchapuram", "Kaviti", "Sompeta", "Vajrapukothuru", "Nandigam", "Hiramandalam", "Lakshminarsupeta", "Saravakota", "Tekkali", "Santhabommali", "Kotabommali", "Jalumuru", "Sarubujjili", "Burja", "Ganguvari Singadam", "Amadalavalasa", "Narasannapeta", "Polaki", "Gara", "Srikakulam", "Ponduru", "Laveru", "Ranastalam", "Etcherla"],
+                "Tirupati": ["Gudur", "Dakkili", "Venkatagiri", "Balayapalle", "Ojili", "Chillakur", "Kota", "Vakadu", "Chittamur", "Naidupeta", "Pellakur", "Doravarisatram", "Sullurpeta", "Tada", "Yerravaripalem", "Tirupati Rural", "Renigunta", "Yerpedu", "Srikalahasti", "Thottambedu", "Buchinaidu Khandriga", "Varadaiahpalem", "KVB Puram", "Tirupati Urban", "Chandragiri", "Chinnagottigallu", "Pakala", "Ramachandrapuram", "Vadamalapeta", "Narayanavanam", "Pichatur", "Satyavedu", "Nagalapuram", "Puttur"],
+                "Visakhapatnam": ["Munchingput", "Pedabayalu", "Dumbriguda", "Araku Valley", "Ananthagiri", "Hukumpeta", "Paderu", "Gangaraju Madugula", "Chintapalle", "Gudem Kothaveedhi", "Koyyuru", "Pendurthi", "Anandapuram", "Padmanabham", "Bheemunipatnam", "Visakhapatnam(R)", "Visakhapatnam(U)", "Pedagantyada", "Gajuwaka", "Seethammadhara", "Maharanipeta", "Gopalapatnam", "Mulagada"],
+                "Vizianagaram": ["Vangara", "Regidiamadalavalasa", "Santhakaviti", "Rajam", "Bobbili", "Ramabhadrapuram", "Badangi", "Therlam", "Merakamudidam", "Dattirajeru", "Mentada", "Gajapathinagaram", "Garividi", "Cheepurupalle", "Gurla", "Bondapalle", "Gantyada", "Srungavarapukota", "Vepada", "Lakkavarapukota", "Kothavalasa", "Jami", "Vizianagaram", "Nellimarla", "Pusapatiraga", "Denkada", "Bhoghapuram"],
+                "West Godavari": ["Tadepalligudem", "Pentapadu", "Tanuku", "Attili", "Akiveedu", "Undi", "Palakoderu", "Penumantra", "Iragavaram", "Penugonda", "Achanta", "Poduru", "Veeravasaram", "Bheemavaram", "Kalla", "Mogalthur", "Narasapuram", "Palacole", "Yelamanchili"],
+                "YSR Kadapa": ["Kondapuram", "Mylavaram", "Peddamudium", "Rajupalem", "Duvvur", "S Mydukur", "Brahmamgarimattam", "S.A.K.N. MANDAL", "Kalasapadu", "Porumamilla", "B Kodur", "Badvel", "Gopavaram", "Khajipet", "Chapad", "Proddutur", "Jammalamadugu", "Muddanur", "Simhadripuram", "Lingala", "Pulivendla", "Vemula", "Thondur", "Veerapunayunipalle", "Yerraguntla", "Kamalapuram", "Vallur", "Chennur", "Atlur", "Vontimitta", "Sidhout", "Cuddapah", "Chintha Kommadinne", "Pendlimarri", "Vempalle", "Chakrayapet", "Penagaluru"]
+            };
+
+            const districtSelect = document.getElementById('district');
+            const mandalSelect = document.getElementById('mandal');
+
+            // Populate districts dropdown
+            const districts = Object.keys(mandalData).sort((a, b) => a.localeCompare(b));
+            districts.forEach(district => {
+                const option = document.createElement('option');
+                option.value = district;
+                option.textContent = district;
+                districtSelect.appendChild(option);
+            });
+
+            // Handle district change to update mandals
+            districtSelect.addEventListener('change', () => {
+                const selectedDistrict = districtSelect.value;
+                mandalSelect.innerHTML = '<option value="">-- Select Mandal --</option>'; // Clear previous options
+
+                if (selectedDistrict && mandalData[selectedDistrict]) {
+                    const mandals = mandalData[selectedDistrict].sort((a, b) => a.localeCompare(b));
+                    mandals.forEach(mandal => {
+                        const option = document.createElement('option');
+                        option.value = mandal;
+                        option.textContent = mandal;
+                        mandalSelect.appendChild(option);
+                    });
+                }
+            });
+            // --- END: SCRIPT FOR DISTRICT AND MANDAL DROPDOWNS ---
+        });
+        
+    </script>
+</body>
+</html>

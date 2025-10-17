@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>గుంటుపల్లి బౌద్ధ గుహలు - ఏలూరు జిల్లా</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* [Tailwind CSS styles (Gidugu, Orange/Cyan theme) are the same as before] */
+        @import url('https://fonts.googleapis.com/css2?family=Gidugu&family=Inter:wght@100..900&display=swap');
+        :root {
+            --buddha-primary: #FF9800; /* Orange */
+            --buddha-secondary: #00BCD4; /* Cyan/Turquoise */
+        }
+        .border-buddha-secondary { border-color: var(--buddha-secondary); }
+        .text-buddha-secondary { color: var(--buddha-secondary); }
+        .bg-buddha-secondary { background-color: var(--buddha-secondary); }
+        .border-buddha-primary { border-color: var(--buddha-primary); }
+        .text-buddha-primary { color: var(--buddha-primary); }
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        body.lang-te * { font-family: 'Gidugu', 'Inter', sans-serif !important; }
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+        .header-section { background-color: #e05809; color: white; padding: 3rem 1rem; }
+        .detail-card { background-color: white; border-radius: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .map-container { overflow: hidden; padding-bottom: 45%; position: relative; height: 0; }
+        .map-container iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+        .slider-container { max-width: 100%; height: 400px; background-color: #ddd; }
+        @media (max-width: 768px) { .slider-container { height: 250px; } }
+    </style>
+</head>
+<body class="lang-te">
+
+    <div class="header-section text-center">
+        <h1 class="text-4xl font-black mb-2">
+            <span class="content-te">గుంటుపల్లి బౌద్ధ గుహలు</span>
+            <span class="content-en">Guntupalle Buddhist Caves</span>
+        </h1>
+        <p class="text-lg font-medium">
+            <span class="content-te">ఏలూరు జిల్లా, ఆంధ్రప్రదేశ్ (మ్యాప్ సంఖ్య: 19)</span>
+            <span class="content-en">Eluru District, Andhra Pradesh (Map No: 19)</span>
+        </p>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <section class="detail-card p-6 mb-8 border-l-8 border-buddha-secondary">
+            
+            <h2 class="text-2xl font-bold text-buddha-secondary mb-4 border-b pb-2">
+                <span class="content-te">చరిత్ర మరియు ప్రాముఖ్యత</span>
+                <span class="content-en">History and Significance</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 text-lg">
+                
+                <p class="font-bold text-xl text-buddha-primary">
+                    <span class="content-te">స్థల చరిత్ర (Site History)</span>
+                    <span class="content-en">Site History</span>
+                </p>
+                <p>
+                    <span class="content-te">గుంటుపల్లి గుహలు ఏలూరు జిల్లా, **జీలకర్రగూడెం** సమీపంలో ఉన్నాయి. ఇవి **క్రీ.పూ. 3వ శతాబ్దం** నాటి ప్రాచీన రాతి-గుహల సముదాయం, బహుశా **అశోకుడి** కాలానికి చెందినవిగా భావించబడుతున్నాయి. ఈ ప్రాంతం హిమాయాన బౌద్ధానికి ఒక ముఖ్య కేంద్రంగా వర్థిల్లింది.</span>
+                    <span class="content-en">Guntupalle Caves are located near **Jeelakarragudem** in Eluru District. It is an ancient rock-cut cave complex dating back to the **3rd century BCE**, possibly linked to the time of **Emperor Ashoka**. It was a flourishing center of Hinayana Buddhism.</span>
+                </p>
+
+                <p>
+                    <span class="content-te"><strong>ప్రత్యేతక:</strong> ఇక్కడి రాతితో చెక్కబడిన చైత్యాలు మరియు విహారాలు సామాన్యమైనవిగా మరియు అలంకరణ లేనివిగా ఉంటాయి, ఇది తొలి బౌద్ధ నిర్మాణ శైలిని ప్రతిబింబిస్తుంది. గుహల పైభాగంలో **ఇటుకతో నిర్మించిన స్తూపం** కూడా ఉంది.</span>
+                    <span class="content-en"><strong>Uniqueness:</strong> The rock-cut Chaityas and Viharas here are austere and devoid of elaborate ornamentation, reflecting the early Hinayana architectural style. There is also a **brick stupa** located on top of the hill.</span>
+                </p>
+                
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">ముఖ్య ఆవిష్కరణలు</span>
+                    <span class="content-en">Key Discoveries</span>
+                </p>
+                <ul class="list-disc list-inside ml-4 space-y-2">
+                    <li class="content-te">ఇక్కడ చిన్న **రాతి చైత్య గృహం** (Chaitya Griha) ఉంది, దీని మధ్యలో చిన్న రాతి స్తూపం ఉంది. ఇది బౌద్ధ భిక్షువులు ధ్యానం చేయడానికి ఉపయోగించబడింది.</li>
+                    <li class="content-en">The site features a small **rock-cut Chaitya Griha** with a monolithic stupa in the center, which was used for meditation by the Buddhist monks.</li>
+                    <li class="content-te">చాలా గుహలు నివాస గదులుగా (Viharas) ఉపయోగించబడ్డాయి. ఇక్కడ **ఒక వెండి పత్రాన్ని** కలిగి ఉన్న ఒక శిల్ప అవశేష పేటిక (Relic Casket) కనుగొనబడింది.</li>
+                    <li class="content-en">Several caves served as residential cells (Viharas). A **Relic Casket** containing a silver plate was discovered here, proving its importance as a sacred site.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="detail-card p-6 border-l-8 border-buddha-primary">
+            <h2 class="text-2xl font-bold text-buddha-primary mb-4 border-b pb-2">
+                <span class="content-te">స్థలం చిత్రాలు & మ్యాప్</span>
+                <span class="content-en">Images & Location Map</span>
+            </h2>
+
+            <div class="slider-container rounded-lg shadow-xl mb-6 flex items-center justify-center text-center text-gray-500">
+                <span class="content-te">చిత్రాలు లభ్యం కాలేదు - (స్లైడర్ కోసం ఇక్కడ చిత్రాలను ఉంచవచ్చు)</span>
+                <span class="content-en">Images not available - (Images for the slider can be placed here)</span>
+            </div>
+            
+            <p class="text-sm text-center text-gray-600 mt-2">
+                <span class="content-te">గుంటుపల్లి బౌద్ధ గుహల యొక్క అవశేషాల చిత్రం.</span>
+                <span class="content-en">Image showing the current remnants of Guntupalle Buddhist Caves.</span>
+            </p>
+            
+            <div class="map-container mt-6">
+                 <iframe src="https://maps.google.com/?cid=3978614475553047919&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <a href="places.html" class="inline-block bg-buddha-secondary text-white px-6 py-3 rounded-lg hover:bg-buddha-secondary/90">
+                <span class="content-te">వెనక్కి (బౌద్ధ స్థలాలు జాబితా)</span>
+                <span class="content-en">Back to Buddhist Places List</span>
+            </a>
+        </div>
+        
+    </main>
+
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500">
+        © 2025 Andhra Pradesh Buddhist Association.
+    </footer>
+
+</body>
+</html>

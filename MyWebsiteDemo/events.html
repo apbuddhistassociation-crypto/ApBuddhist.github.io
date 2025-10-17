@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ఈవెంట్‌ల నమోదు - ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'buddha-primary': '#FF7043',
+                        'buddha-secondary': '#4CAF50',
+                        'buddha-dark': '#38251E',
+                        'buddha-light': '#FFC300',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gidugu&family=Inter:wght@100..900&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        body.lang-te * { font-family: 'Gidugu', 'Inter', sans-serif !important; }
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+        
+        .top-bar { background-color: #FF7043; color: white; padding: 0.5rem 1rem; }
+        .main-nav { background-color: white; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .menu-bar { background-color: #38251E; }
+        .menu-item { padding: 0.75rem 1.25rem; color: white; transition: background-color 0.2s; }
+        .menu-item:hover { background-color: #5a3b2b; }
+        
+        .form-card { background-color: white; border-radius: 1.5rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        .form-input:focus { border-color: #4CAF50; box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.4); outline: none; }
+        .border-red-500 { border-color: #ef4444 !important; }
+    </style>
+</head>
+<body class="flex flex-col lang-te">
+
+    <script>
+        // 🚨🚨 మీ Google Apps Script URL ను ఉపయోగించండి 🚨🚨
+        const SCRIPT_URL_EVENTS = 'https://script.google.com/macros/s/AKfycbzRjkFgfFDJ9NYQevKzxKfl7AU2y7lpvE2HpJpLYHC_6FHnWhw7Y_mkh00qE1xhNdld/exec';
+        
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-te', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+            localStorage.setItem('apba_lang', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedLang = localStorage.getItem('apba_lang') || 'te';
+            setLanguage(storedLang);
+        });
+
+        function submitEvent(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Add form identifier for the Apps Script
+            formData.append('formType', 'events');
+            
+            const submitButton = document.getElementById('submit-button');
+            submitButton.disabled = true;
+            submitButton.textContent = 'పోస్ట్ అవుతోంది...'; 
+
+            if (SCRIPT_URL_EVENTS.includes('ఉంచండి')) {
+                 alert("నమోదు విఫలం: దయచేసి SCRIPT_URL_EVENTS ను మీ అసలు Google Apps Script URL తో మార్చండి.");
+                 submitButton.disabled = false;
+                 submitButton.textContent = 'ఈవెంట్‌ను పోస్ట్ చేయండి';
+                 return;
+            }
+
+            // POST data to Google Sheets
+            fetch(SCRIPT_URL_EVENTS, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+            .then(() => {
+                alert('ఈవెంట్ విజయవంతంగా పోస్ట్ చేయబడింది. ధన్యవాదాలు!');
+                form.reset();
+            })
+            .catch((error) => {
+                console.error('Submission Error:', error);
+                alert('డేటా పంపేటప్పుడు లోపం సంభవించింది. దయచేసి మళ్లీ ప్రయత్నించండి.');
+            })
+            .finally(() => {
+                submitButton.disabled = false;
+                submitButton.textContent = 'ఈవెంట్‌ను పోస్ట్ చేయండి';
+            });
+        }
+    </script>
+
+    <div class="top-bar flex justify-between items-center px-4 md:px-8">
+        <span class="text-sm">apbuddhistassociation@gmail.com</span>
+        <div class="flex items-center space-x-3">
+            <a href="#" class="text-sm font-semibold hover:underline" onclick="setLanguage('te'); return false;">తెలుగు</a>
+            <span class="text-sm">|</span>
+            <a href="#" class="text-sm hover:underline" onclick="setLanguage('en'); return false;">English</a>
+        </div>
+    </div>
+
+    <header class="main-nav flex items-center justify-between p-4 md:px-8">
+        <div class="flex items-center space-x-4">
+             <svg class="w-12 h-12 text-buddha-primary" viewBox="0 0 512 512">
+                 <use href="#dharma_chakra"></use>
+             </svg>
+             <span class="text-xl md:text-2xl font-bold text-gray-800">
+                <span class="content-te">ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్</span>
+                <span class="content-en">Andhra Pradesh Buddhist Association</span>
+            </span>
+        </div>
+        
+        <div class="flex h-10 overflow-hidden rounded-md">
+            <div class="w-2 bg-blue-600"></div>
+            <div class="w-2 bg-yellow-400"></div>
+            <div class="w-2 bg-red-600"></div>
+            <div class="w-2 bg-white"></div>
+            <div class="w-2 bg-buddha-primary"></div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-start">
+            <a href="index.html" class="menu-item">
+                <span class="content-te">హోమ్</span>
+                <span class="content-en">Home</span>
+            </a>
+            <a href="programs.html" class="menu-item active">
+                <span class="content-te">కార్యక్రమాలు</span>
+                <span class="content-en">Programs</span>
+            </a>
+            <a href="events.html" class="menu-item active">
+                <span class="content-te">ఈవెంట్ నమోదు</span>
+                <span class="content-en">Event Registration</span>
+            </a>
+        </div>
+    </nav>
+    
+    <main class="flex-grow flex flex-col items-center p-4 sm:p-8 bg-gray-50">
+        <div class="w-full max-w-4xl">
+            <div class="form-card p-6 sm:p-10 border-t-8 border-buddha-secondary">
+                <header class="text-center mb-8">
+                    <h1 class="text-3xl font-black text-buddha-secondary border-b-2 border-buddha-secondary/50 pb-2 inline-block px-4">
+                        <span class="content-te">కొత్త ఈవెంట్‌ను సృష్టించండి</span>
+                        <span class="content-en">Create New Event</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mt-3">
+                        <span class="content-te">దయచేసి మీ సంఘం యొక్క బహిరంగ కార్యక్రమ వివరాలను నమోదు చేయండి.</span>
+                        <span class="content-en">Please register the details of your association's public event.</span>
+                    </p>
+                </header>
+                
+                <form id="event-form" class="space-y-6" onsubmit="submitEvent(event)">
+
+                    <div class="border-b border-gray-200 pb-4">
+                        <h2 class="text-xl font-bold text-buddha-dark mb-4">
+                            <span class="content-te">ఈవెంట్ మరియు సంప్రదింపు వివరాలు</span>
+                            <span class="content-en">Event & Contact Details</span>
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <div>
+                                <label for="event-title" class="block text-sm font-medium text-gray-700 mb-1">
+                                    <span class="content-te">ఈవెంట్ పేరు *</span>
+                                    <span class="content-en">Event Title *</span>
+                                </label>
+                                <input type="text" id="event-title" name="Event Title" required
+                                        placeholder="ఉదా: ధమ్మ చక్ర ప్రవర్తన దినోత్సవం" 
+                                        class="form-input w-full p-3 border border-gray-300 rounded-lg">
+                            </div>
+                            
+                            <div>
+                                <label for="event-date" class="block text-sm font-medium text-gray-700 mb-1">
+                                    <span class="content-te">ఈవెంట్ తేదీ *</span>
+                                    <span class="content-en">Event Date *</span>
+                                </label>
+                                <input type="date" id="event-date" name="Event Date" required
+                                        class="form-input w-full p-3 border border-gray-300 rounded-lg">
+                            </div>
+
+                            <div>
+                                <label for="event-district" class="block text-sm font-medium text-gray-700 mb-1">
+                                    <span class="content-te">ఈవెంట్ జిల్లా *</span>
+                                    <span class="content-en">Event District *</span>
+                                </label>
+                                <select id="event-district" name="Event District" required
+                                         class="form-input w-full p-3 border border-gray-300 rounded-lg bg-white">
+                                    <option value="">జిల్లా ఎంచుకోండి</option>
+                                    <option value="Visakhapatnam">విశాఖపట్నం</option>
+                                    <option value="Guntur">గుంటూరు</option>
+                                    <option value="Srikakulam">శ్రీకాకుళం</option>
+                                    <option value="Vizianagaram">విజయనగరం</option>
+                                    <option value="East Godavari">తూర్పు గోదావరి (రాజమండ్రి)</option>
+                                    <option value="Krishna">కృష్ణా (మచిలీపట్నం)</option>
+                                    <option value="YSR Kadapa">వైఎస్ఆర్ కడప</option>
+                                    <option value="Kurnool">కర్నూలు</option>
+                                    <option value="Anantapur">అనంతపురం</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-1">
+                                    <span class="content-te">సంప్రదింపు ఫోన్ *</span>
+                                    <span class="content-en">Contact Phone *</span>
+                                </label>
+                                <input type="tel" id="contact-phone" name="Contact Phone" required
+                                        placeholder="+91 9876543210" 
+                                        class="form-input w-full p-3 border border-gray-300 rounded-lg">
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label for="event-description" class="block text-sm font-medium text-gray-700 mb-1">
+                                    <span class="content-te">పూర్తి వివరణ / చిరునామా *</span>
+                                    <span class="content-en">Full Description / Address *</span>
+                                </label>
+                                <textarea id="event-description" name="Event Description" rows="4" required
+                                         placeholder="ఈవెంట్ స్థలం, సమయం మరియు ఇతర వివరాలు."
+                                         class="form-input w-full p-3 border border-gray-300 rounded-lg"></textarea>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                 <p class="text-sm text-red-500 font-semibold">
+                                    <span class="content-te">గమనిక:</span>
+                                    <span class="content-en">Note:</span>
+                                    <span class="content-te">ఈ డేటా ఆమోదం తర్వాతే పబ్లిష్ చేయబడుతుంది. **వాట్సాప్/ఇమెయిల్ నోటిఫికేషన్‌లు** ఆటోమేటిక్‌గా పంపబడవు. దయచేసి మీ జిల్లాలోని సంఘాలకు 10 రోజుల ముందుగా మీరు తెలియజేయాలి.</span>
+                                    <span class="content-en">This data will be published only after approval. **WhatsApp/Email notifications** are NOT automatic. Please notify associations in your district 10 days in advance.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" id="submit-button" class="w-full inline-flex items-center justify-center px-6 py-3 text-lg font-semibold text-white bg-buddha-secondary rounded-xl shadow-md hover:bg-buddha-secondary/90">
+                            <span class="content-te">ఈవెంట్‌ను పోస్ట్ చేయండి</span>
+                            <span class="content-en">Post Event</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500 bg-white border-t">
+        <span class="content-te">&copy; 2025 ఆంధ్రప్రదేశ్ బుద్ధిస్ట్ అసోసియేషన్. ధమ్మం శరణం గచ్ఛామి.</span>
+        <span class="content-en">&copy; 2025 Andhra Pradesh Buddhist Association. Dhammaṁ Saraṇaṁ Gacchāmi.</span>
+    </footer>
+
+    <svg id="buddha_logo_svg" width="0" height="0">
+        <defs>
+            <symbol id="dharma_chakra" viewBox="0 0 512 512">
+                <circle cx="256" cy="256" r="256" fill="#FFC300"/>
+                <circle cx="256" cy="256" r="208" fill="#FF7043"/>
+                <circle cx="256" cy="256" r="64" fill="#000000"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(30 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(60 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(90 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(120 256 256)"/>
+                <rect x="248" y="32" width="16" height="448" rx="8" fill="#4CAF50" transform="rotate(150 256 256)"/>
+            </symbol>
+        </defs>
+    </svg>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>కామవరం బౌద్ధ ఆరామం - పశ్చిమ గోదావరి జిల్లా</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Common Fonts: GIDUGU */
+        @import url('https://fonts.googleapis.com/css2?family=Gidugu&family=Inter:wght@100..900&display=swap');
+        
+        /* Custom Colors based on the Amaravati Style */
+        :root {
+            --buddha-primary: #FF9800; /* Orange - From Amaravati Style */
+            --buddha-secondary: #00BCD4; /* Cyan - From Amaravati Style */
+        }
+        .border-buddha-secondary { border-color: var(--buddha-secondary); }
+        .text-buddha-secondary { color: var(--buddha-secondary); }
+        .bg-buddha-secondary { background-color: var(--buddha-secondary); }
+        .hover\:bg-buddha-secondary\/90:hover { background-color: rgba(0, 188, 212, 0.9); }
+
+        .border-buddha-primary { border-color: var(--buddha-primary); }
+        .text-buddha-primary { color: var(--buddha-primary); }
+
+
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        body.lang-te * { font-family: 'Gidugu', 'Inter', sans-serif !important; }
+        
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+        
+        /* Orange header section matching the Amaravati detail style */
+        .header-section { background-color: #e05809; color: white; padding: 3rem 1rem; }
+        .detail-card { background-color: white; border-radius: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* --- Map Size Adjustment --- */
+        .map-container { 
+            overflow: hidden; 
+            padding-bottom: 45%; 
+            position: relative; 
+            height: 0; 
+        }
+        .map-container iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+
+        /* --- Updated Slider Styles --- */
+        .slider-container {
+            overflow: hidden;
+            position: relative;
+            max-width: 100%;
+            height: 400px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 768px) {
+            .slider-container {
+                height: 250px; 
+            }
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        .slider-wrapper img {
+            width: 100%;
+            flex-shrink: 0;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.75rem 0.5rem;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .slider-button:hover {
+            opacity: 1;
+        }
+        .prev-button { left: 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .next-button { right: 0; border-radius: 0.5rem 0 0 0.5rem; }
+        .dot-container {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+        .slider-dot {
+            height: 10px;
+            width: 10px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+            cursor: pointer;
+        }
+        .slider-dot.active {
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body class="lang-te">
+
+    <div class="header-section text-center">
+        <h1 class="text-4xl font-black mb-2">
+            <span class="content-te">కామవరం బౌద్ధ ఆరామం</span>
+            <span class="content-en">Kaavaparam Buddhist Monastery Site</span>
+        </h1>
+        <p class="text-lg font-medium">
+            <span class="content-te">పశ్చిమ గోదావరి జిల్లా, ఆంధ్రప్రదేశ్ (మ్యాప్ సంఖ్య: 17)</span>
+            <span class="content-en">West Godavari District, Andhra Pradesh (Map No: 17)</span>
+        </p>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <section class="detail-card p-6 mb-8 border-l-8 border-buddha-secondary">
+            <h2 class="text-2xl font-bold text-buddha-secondary mb-4 border-b pb-2">
+                <span class="content-te">బౌద్ధ ఆరామం స్థలం</span>
+                <span class="content-en">Buddhist Monastery Site</span>
+            </h2>
+             <h2 class="text-2xl font-bold text-buddha-secondary mb-4 border-b pb-2">
+                <span class="content-te">చరిత్ర మరియు ప్రాముఖ్యత</span>
+                <span class="content-en">History and Significance</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 text-lg">
+                <p class="font-bold text-xl text-buddha-primary">
+                    <span class="content-te">స్థల చరిత్ర (Site History)</span>
+                    <span class="content-en">Site History</span>
+                </p>
+                <p>
+                    <span class="content-te">కామవరం పశ్చిమ గోదావరి జిల్లా (ప్రస్తుత ఏలూరు జిల్లా ప్రాంతం)లో కనుగొనబడిన ఒక పెద్ద బౌద్ధారామం. ఈ ప్రాంతం గోదావరి నదికి సమీపంలో ఉన్న సారవంతమైన ప్రాంతంలో ఉంది. ఈ ఆరామం **క్రీ.పూ. 2వ శతాబ్దం నుండి క్రీ.శ. 3వ శతాబ్దం** వరకు చురుకుగా ఉండేది, శాతవాహనుల పాలనలో ఇది ముఖ్య కేంద్రంగా వర్థిల్లింది.</span>
+                    <span class="content-en">Kaavaparam is a large Buddhist monastery discovered in the West Godavari district (present-day Eluru district area). The site is situated in the fertile region near the Godavari River. This monastery was active from the **2nd century BCE to the 3rd century CE**, flourishing as a key center during the Satavahana reign.</span>
+                </p>
+                <p>
+                    <span class="content-te"><strong>ప్రాముఖ్యత:</strong> ఈ స్థలం అంతర్గత వాణిజ్య మార్గాలను తీరప్రాంత ఓడరేవులతో అనుసంధానించే చారిత్రక మార్గంలో ఉంది. ఇది ధ్యానం మరియు విద్యాభ్యాసానికి ప్రశాంతమైన వాతావరణాన్ని అందించే పెద్ద సంఘారామంగా పనిచేసింది.</span>
+                    <span class="content-en"><strong>Significance:</strong> The site lies on a historical route connecting inland trade paths to coastal ports. It functioned as a large Sangharama (monastic complex), providing a peaceful environment for meditation and learning.</span>
+                </p>
+
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">ముఖ్య ఆవిష్కరణలు</span>
+                    <span class="content-en">Key Discoveries</span>
+                </p>
+                <ul class="list-disc list-inside ml-4">
+                    <li><span class="content-te">త్రవ్వకాలలో పెద్ద ఇటుకలతో నిర్మించిన స్తూపాల పునాదులు మరియు విహారాల సముదాయాల ఆనవాళ్లు లభించాయి.</span><span class="content-en">Excavations revealed foundations of large brick stupas and remnants of Vihara complexes.</span></li>
+                    <li><span class="content-te">ఈ ఆరామం యొక్క నిర్మాణ శైలి అమరావతి శిల్పకళా శైలి యొక్క ప్రభావాన్ని కలిగి ఉన్నట్లు సూచిస్తున్నాయి.</span><span class="content-en">The architectural style suggests that the monastery bears the influence of the Amaravati School of Art.</span></li>
+                </ul>
+
+            </div>
+        </section>
+
+        <section class="detail-card p-6 border-l-8 border-buddha-primary">
+            <h2 class="text-2xl font-bold text-buddha-primary mb-4 border-b pb-2">
+                <span class="content-te">స్థలం చిత్రాలు & మ్యాప్</span>
+                <span class="content-en">Images & Location Map</span>
+            </h2>
+
+            <div class="slider-container rounded-lg shadow-xl mb-6">
+                <div class="slider-wrapper" id="image-slider">
+                    <img src="placeholder_kaavaparam_1.jpg" alt="Kaavaparam Stupa 1" class="w-full">
+                    <img src="placeholder_kaavaparam_2.jpg" alt="Kaavaparam Vihara 2" class="w-full">
+                </div>
+
+                <button class="slider-button prev-button" onclick="changeSlide(-1)">❮</button>
+                <button class="slider-button next-button" onclick="changeSlide(1)">❯</button>
+
+                <div class="dot-container" id="dot-container">
+                    </div>
+            </div>
+            <p class="text-sm text-center text-gray-600 mt-2">
+                <span class="content-te">కామవరం బౌద్ధ ఆరామం యొక్క అవశేషాల చిత్రం.</span>
+                <span class="content-en">Image showing the current remnants of Kaavaparam Buddhist Monastery.</span>
+            </p>
+            
+            <div class="map-container mt-6">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11340.662121703276!2d80.35338166977539!3d16.574690300000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a490f8457220b33%3A0x6b106297079b76c8!2sAmaravathi%20Stupa!5e0!3m2!1sen!2sin!4v1709623863456!5m2!1sen!2sin" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <a href="places.html" class="inline-block bg-buddha-secondary text-white px-6 py-3 rounded-lg hover:bg-buddha-secondary/90">
+                <span class="content-te">వెనక్కి (బౌద్ధ స్థలాలు)</span>
+                <span class="content-en">Back to Buddhist Places</span>
+            </a>
+        </div>
+        
+    </main>
+    
+    <script>
+        // --- Language Script (from Amaravati template) ---
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-te', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedLang = localStorage.getItem('apba_lang') || 'te';
+            setLanguage(storedLang);
+            // Initialize slider if the necessary functions are defined elsewhere
+            if (typeof initSlider === 'function') initSlider(); 
+        });
+        
+        // --- SLIDER PLACEHOLDER FUNCTIONS ---
+        // Note: You must copy the detailed slider JS (initSlider, showSlide, changeSlide) from your functional Amaravati page into this file.
+        let slideIndex = 0;
+        let totalSlides = 0;
+        let sliderWrapper = null;
+        let dotsContainer = null;
+        
+        function initSlider() { /* Full logic needed here */ }
+        function showSlide(n) { /* Full logic needed here */ }
+        function changeSlide(n) { /* Full logic needed here */ showSlide(slideIndex + n); }
+    </script>
+
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500">
+        © 2025 Andhra Pradesh Buddhist Association.
+    </footer>
+
+</body>
+</html>

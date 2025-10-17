@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>అమరావతి మహాచైత్యం - బౌద్ధ స్థలం</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Common Fonts: GIDUGU */
+        @import url('https://fonts.googleapis.com/css2?family=Gidugu&family=Inter:wght@100..900&display=swap');
+        
+        /* Custom Colors for example */
+        :root {
+            --buddha-primary: #FF9800; /* Example Primary Color */
+            --buddha-secondary: #00BCD4; /* Example Secondary Color */
+        }
+        .border-buddha-secondary { border-color: var(--buddha-secondary); }
+        .text-buddha-secondary { color: var(--buddha-secondary); }
+        .bg-buddha-secondary { background-color: var(--buddha-secondary); }
+        .hover\:bg-buddha-secondary\/90:hover { background-color: rgba(0, 188, 212, 0.9); }
+
+        .border-buddha-primary { border-color: var(--buddha-primary); }
+        .text-buddha-primary { color: var(--buddha-primary); }
+
+
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; min-height: 100vh; color: #38251E; }
+        body.lang-te * { font-family: 'Gidugu', 'Inter', sans-serif !important; }
+        
+        .content-te, .content-en { display: none; }
+        body.lang-te .content-te { display: block; }
+        body.lang-en .content-en { display: block; }
+        
+        .header-section { background-color: #e05809; color: white; padding: 3rem 1rem; }
+        .detail-card { background-color: white; border-radius: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* --- Map Size Adjustment: Reduced from 56.25% (16:9) to 45% for a shorter appearance --- */
+        .map-container { 
+            overflow: hidden; 
+            padding-bottom: 45%; /* Makes the map visibly smaller (shorter) */
+            position: relative; 
+            height: 0; 
+        }
+        .map-container iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+
+        /* --- Updated Slider Styles (For consistent image sizing) --- */
+        .slider-container {
+            overflow: hidden;
+            position: relative;
+            max-width: 100%;
+            height: 400px; /* Fixed height for controlled size */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 768px) {
+            .slider-container {
+                height: 250px; /* Smaller height for mobile devices */
+            }
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        .slider-wrapper img {
+            width: 100%;
+            flex-shrink: 0;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.75rem 0.5rem;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .slider-button:hover {
+            opacity: 1;
+        }
+        .prev-button { left: 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .next-button { right: 0; border-radius: 0.5rem 0 0 0.5rem; }
+        .dot-container {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+        .slider-dot {
+            height: 10px;
+            width: 10px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+            cursor: pointer;
+        }
+        .slider-dot.active {
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body class="lang-te">
+
+    <div class="header-section text-center">
+        <h1 class="text-4xl font-black mb-2">
+            <span class="content-te">అమరావతి మహాచైత్యం</span>
+            <span class="content-en">Amaravati Mahachaitya</span>
+        </h1>
+        <p class="text-lg font-medium">
+            <span class="content-te">గుంటూరు జిల్లా, ఆంధ్రప్రదేశ్</span>
+            <span class="content-en">Guntur District, Andhra Pradesh</span>
+        </p>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <section class="detail-card p-6 mb-8 border-l-8 border-buddha-secondary">
+            <h2 class="text-2xl font-bold text-buddha-secondary mb-4 border-b pb-2">
+                <span class="content-te">చరిత్ర మరియు ప్రాముఖ్యత</span>
+                <span class="content-en">History and Significance</span>
+            </h2>
+            <div class="space-y-4 text-gray-700 text-lg">
+                <p class="font-bold text-xl text-buddha-primary">
+                    <span class="content-te">చరిత్ర (History)</span>
+                    <span class="content-en">History</span>
+                </p>
+                <p>
+                    <span class="content-te">అమరావతి స్తూపం (మహాచైత్యం) ఆంధ్రప్రదేశ్, గుంటూరు జిల్లాలోని అమరావతిలో గౌతమ బుద్ధుని అవశేషాలను పూజల నిమిత్తమై పొందుపరిచి వాటిపై కట్టిన కట్టడం. ఇది ఒక ముఖ్యమైన పర్యాటక ఆకర్షణ.</span>
+                    <span class="content-en">The Amaravati Stupa (Mahachaitya) is a structure built in Amaravati, Guntur District, Andhra Pradesh, enshrining the relics of Gautama Buddha for worship. It is a major tourist attraction.</span>
+                </p>
+                <p>
+                    <span class="content-te"><strong>ప్రాచీనత:</strong> ఈ ప్రాంతం ప్రాచీన బౌద్ధ వాఙ్మయములో **ఆంధ్రపురి** లేదా **ధాన్యకటకం** అని పిలువబడేది. కార్బన్ డేటింగ్ ద్వారా ధాన్యకటకం పట్టణం క్రీ.పూ. 5వ శతాబ్దికి చెందినదని తెలిసింది. బుద్ధుని జీవితకాలము నుండి క్రీ.శ. 14వ శతాబ్దివరకు ఇక్కడ బౌద్ధం పరిఢవిల్లింది.</span>
+                    <span class="content-en"><strong>Antiquity:</strong> This region was known as **Andhrapuri** or **Dhanyakatakam** in ancient Buddhist literature. Carbon dating suggests the town of Dhanyakatakam dates back to the 5th century BCE. Buddhism flourished here from the time of the Buddha until the 14th century CE.</span>
+                </p>
+                <p>
+                    <span class="content-te"><strong>నిర్మాణం:</strong> క్రీస్తు పూర్వము 2వ శతాబ్దము, క్రీస్తు శకము 3వ శతాబ్దముల మధ్య ఈ స్తూపం కట్టబడి ఉన్నత స్థితిని పొందింది. **మౌర్యులు** నుండి **శాతవాహనులు**, **ఇక్ష్వాకులు**, **పల్లవులు**, **చాళుక్యులు** వంటి అనేక రాజవంశాలు ఈ ప్రాంతాన్ని పాలించాయి.</span>
+                    <span class="content-en"><strong>Construction:</strong> The stupa was built and reached its peak between the 2nd century BCE and the 3rd century CE. Various dynasties, including the **Mauryas**, **Satavahanas**, **Ikshvakus**, **Pallavas**, and **Chalukyas**, ruled this region.</span>
+                </p>
+                <p>
+                    <span class="content-te"><strong>పునరుద్ధరణ:</strong> **ఆచార్య నాగార్జునుడు** మూడవ దశ (క్రీ.శ. 1-2 శతాబ్దాలు)లో చైత్యాన్ని పునరుద్ధరించి, అభివృద్ధి చేశాడు. ఆయక స్తంభాలు బుద్ధుని జీవితంలో **పంచ కళ్యాణాలకు** (ఐదు ఘట్టాలకు) ప్రతీకగా నిలుస్తాయి.</span>
+                    <span class="content-en"><strong>Renovation:</strong> **Acharya Nagarjuna** renovated and developed the Chaitya during the third phase (1st-2nd centuries CE). The Ayaka pillars symbolize the **Pancha Kalyanas** (five major events) in the life of the Buddha.</span>
+                </p>
+
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">శిల్పకళా రీతి (Sculptural Art Style)</span>
+                    <span class="content-en">Sculptural Art Style</span>
+                </p>
+                <p>
+                    <span class="content-te">అమరావతి శిల్పకళా రీతి భారతదేశంలోనే అత్యంత విశిష్టమైన కట్టడముగా ప్రశంసలు పొందింది. ఈ శిల్పకళలో ఆంధ్రదేశపు శిల్పుల ప్రత్యేకత, నైపుణ్యం స్పష్టంగా కనిపిస్తాయి. ముఖ్యంగా స్త్రీ ప్రతిమలను చెక్కడంలో కళానిపుణత అద్భుతమైనది.</span>
+                    <span class="content-en">The Amaravati School of Art is recognized as one of the most distinguished artistic achievements in India. The unique skill of Andhra sculptors is evident, particularly in the exquisite craftsmanship of female figures.</span>
+                </p>
+                <p>
+                    <span class="content-te"><strong>సంకేతాలు:</strong> ప్రారంభంలో బుద్ధుని జీవిత ఘట్టాలను సంకేత రూపంలో చూపించారు: జననం (**పద్మంతో**), మహాభినిష్క్రమణం (**గుఱ్ఱంతో**), సంమ్యక్సంబోధి (**బోధివృక్షంతో**), మరియు బోధన (**ధర్మచక్రంతో**). ఈ శిల్పకళ **శ్రీలంక**, ఆగ్నేయ ఆసియా దేశాలకు విస్తరించింది.</span>
+                    <span class="content-en"><strong>Symbols:</strong> Initially, events from the Buddha's life were shown symbolically: Birth (**Lotus**), Renunciation (**Horse**), Enlightenment (**Bodhi Tree**), and Teaching (**Dharma Chakra**). This art style spread to **Sri Lanka** and Southeast Asian countries.</span>
+                </p>
+
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">క్షీణత మరియు పునఃకనుగోలు (Decline and Rediscovery)</span>
+                    <span class="content-en">Decline and Rediscovery</span>
+                </p>
+                <p>
+                    <span class="content-te">చైనా యాత్రికుడు **హ్యూయెన్ త్సాంగ్** ఆరవ శతాబ్దములో అమరావతి స్తూపం సందర్శించునాటికే క్షీణదశ ప్రారంభమైనది. బ్రాహ్మణ మతాభిమానులైన రాజుల కాలంలో ఆశ్రయం లేక బౌద్ధము క్రమముగా క్షీణించింది.</span>
+                    <span class="content-en">The decline began by the 6th century CE, as noted by the Chinese traveler **Xuanzang (Hieun Tsang)**. Buddhism gradually declined in the Deccan due to a lack of patronage from Hindu-aligned rulers.</span>
+                </p>
+                <p>
+                    <span class="content-te">సుమారు సా.శ. 1700 నాటికి స్తూపం పూర్తిగా శిథిలావస్థకు చేరుకుంది. ఒకప్పుడు వేలకొలది దీపాలతో అలంకరించి, దీపాల తిమ్మెలాగా కనిపించిన మహాచైత్యం, చివరకు **"దీపాలదిన్నె"** అనే పేరుతో మరుగున పడింది. **1797 లో కల్నల్ కోలిన్ మెకంజీ** దీనిని త్రవ్వి తిరిగి వెలుగులోకి తీసుకురాగా, ఈ విలువైన శిల్పాలు నేడు బ్రిటీష్ మ్యూజియముతో సహా పలు ప్రదర్శనశాలలలో భద్రపరచబడ్డాయి.</span>
+                    <span class="content-en">By about 1700 CE, the stupa was in ruins. Once illuminated by thousands of lamps, it was known only as **"Deepaladinne"** (mound of lamps). **Colonel Colin Mackenzie** excavated the site in **1797**, bringing the Mahachaitya back to light. The valuable sculptures are now preserved in various museums, including the British Museum.</span>
+                </p>
+                
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">నిర్మాణ గణాంకాలు (Key Measurements)</span>
+                    <span class="content-en">Architectural Measurements</span>
+                </p>
+                <ul class="list-disc list-inside ml-4">
+                    <li>
+                        <span class="content-te"><strong>స్తూపం మొత్తం ఎత్తు:</strong> సుమారు 100 అడుగులు.</span>
+                        <span class="content-en"><strong>Total Stupa Height:</strong> Approximately 100 feet.</span>
+                    </li>
+                    <li>
+                        <span class="content-te"><strong>ప్రాకారం (కంచె) చుట్టు కొలత:</strong> 600 అడుగులు, 17,000 చ. అడుగుల వైశాల్యం.</span>
+                        <span class="content-en"><strong>Railing (Fence) Circumference:</strong> 600 feet, covering an area of 17,000 sq. feet.</span>
+                    </li>
+                    <li>
+                        <span class="content-te"><strong>అండం (Dome) చుట్టు కొలత:</strong> 435 అడుగులు, ఎత్తు: 20 మీటర్లు.</span>
+                        <span class="content-en"><strong>Dome Circumference:</strong> 435 feet, Height: 20 meters.</span>
+                    </li>
+                    <li>
+                        <span class="content-te"><strong>ద్వారం వెడల్పు:</strong> ఒకో ద్వారం వెడల్పు 26 అడుగులు.</span>
+                        <span class="content-en"><strong>Gateway Width:</strong> Each of the four gateways is 26 feet wide.</span>
+                    </li>
+                </ul>
+
+                <p class="font-bold text-xl text-buddha-primary mt-6">
+                    <span class="content-te">శాసనాలు (Inscriptions)</span>
+                    <span class="content-en">Inscriptions</span>
+                </p>
+                <p>
+                    <span class="content-te">ధాన్యకటకములో లభించిన శాసనాలు **ప్రాకృత**, సంస్కృత, తెలుగు భాషలలో, **బ్రాహ్మీ** మరియు ఇతర లిపులలో ఉన్నాయి. ఈ శాసనాలలో తెలుగు లిపి పరిణామక్రమంలో నాలుగు దశలు గుర్తించవచ్చు. మౌర్య లిపిలో లభించిన శాసనం ప్రకారం క్రీ.పూ. 200 నాటికే ఈ మహాచైత్యం ఉన్నట్లు స్పష్టమౌతున్నది.</span>
+                    <span class="content-en">Inscriptions found at Dhanyakatakam are in **Prakrit**, Sanskrit, and Telugu languages, using **Brahmi** and other scripts. These inscriptions show four distinct stages in the evolution of the Telugu script. A Mauryan script inscription confirms the Mahachaitya's existence as early as 200 BCE.</span>
+                </p>
+
+            </div>
+        </section>
+
+        <section class="detail-card p-6 border-l-8 border-buddha-primary">
+            <h2 class="text-2xl font-bold text-buddha-primary mb-4 border-b pb-2">
+                <span class="content-te">స్థలం చిత్రాలు & మ్యాప్</span>
+                <span class="content-en">Images & Location Map</span>
+            </h2>
+
+            <div class="slider-container rounded-lg shadow-xl mb-6">
+                <div class="slider-wrapper" id="image-slider">
+                    <img src="2.jpg" alt="Amaravati Stupa Ruined Structure" class="w-full">
+                    <img src="amaravathi stupa-2.webp" alt="Amaravati Stupa Detail View" class="w-full">
+                    <img src="amaravathi stupa-3.jpg" alt="Amaravati Stupa Sculptures" class="w-full">
+                    <img src="amaravathi stupa-3.jpg" alt="Amaravati Stupa Sculptures" class="w-full">
+                </div>
+
+                <button class="slider-button prev-button" onclick="changeSlide(-1)">❮</button>
+                <button class="slider-button next-button" onclick="changeSlide(1)">❯</button>
+
+                <div class="dot-container" id="dot-container">
+                    </div>
+            </div>
+            <p class="text-sm text-center text-gray-600 mt-2">
+                <span class="content-te">అమరావతి స్థూపం యొక్క శిథిలమైన నిర్మాణం మరియు లభించిన శిల్పాల భాగాల చిత్రం.</span>
+                <span class="content-en">Image showing the ruined structure and recovered sculptural fragments of the Amaravati Stupa.</span>
+            </p>
+            
+            <div class="map-container mt-6">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11340.662121703276!2d80.35338166977539!3d16.574690300000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a490f8457220b33%3A0x6b106297079b76c8!2sAmaravathi%20Stupa!5e0!3m2!1sen!2sin!4v1709623863456!5m2!1sen!2sin" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <a href="places.html" class="inline-block bg-buddha-secondary text-white px-6 py-3 rounded-lg hover:bg-buddha-secondary/90">
+                <span class="content-te">వెనక్కి (బౌద్ధ స్థలాలు)</span>
+                <span class="content-en">Back to Buddhist Places</span>
+            </a>
+        </div>
+        
+    </main>
+    
+    <footer class="mt-12 py-6 text-center text-sm text-gray-500">
+        © 2025 Andhra Pradesh Buddhist Association.
+    </footer>
+
+    <script>
+        // --- Language Script ---
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-te', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedLang = localStorage.getItem('apba_lang') || 'te';
+            setLanguage(storedLang);
+            initSlider();
+        });
+
+        // --- Slider Script ---
+        let slideIndex = 0;
+        let slides = [];
+        let sliderWrapper = null;
+        let totalSlides = 0;
+        let dotsContainer = null;
+
+        function initSlider() {
+            sliderWrapper = document.getElementById('image-slider');
+            slides = sliderWrapper ? Array.from(sliderWrapper.children) : [];
+            totalSlides = slides.length;
+            dotsContainer = document.getElementById('dot-container');
+
+            if (totalSlides === 0 || !sliderWrapper) return;
+
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('slider-dot');
+                dot.onclick = () => showSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+
+            showSlide(0);
+        }
+
+        function showSlide(n) {
+            if (totalSlides === 0) return;
+
+            if (n >= totalSlides) { slideIndex = 0; }
+            else if (n < 0) { slideIndex = totalSlides - 1; }
+            else { slideIndex = n; }
+
+            const offset = -slideIndex * 100;
+            sliderWrapper.style.transform = `translateX(${offset}%)`;
+
+            const dots = dotsContainer.children;
+            Array.from(dots).forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === slideIndex) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        function changeSlide(n) {
+            showSlide(slideIndex + n);
+        }
+    </script>
+
+</body>
+</html>
